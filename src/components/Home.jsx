@@ -87,7 +87,6 @@ function Shape({ s }) {
 
 export default function Home() {
   const [welcomeOpen, setWelcomeOpen] = useState(true)
-  const showWelcomeReference = !window.location.search.includes('welcome-ref=0')
   const [openTabs, setOpenTabs] = useState([{ id: 'welcome', title: 'Bienvenida' }])
   const [activeTab, setActiveTab] = useState('welcome')
 
@@ -118,7 +117,6 @@ export default function Home() {
   return (
     <Stage overlay={<>
       <Footer tabs={openTabs} activeTab={activeTab} onSelectTab={activateTab} />
-      {welcomeOpen && showWelcomeReference && <img className="welcome-reference" src="/bienvenida-referencia.png" alt="" />}
     </>}>
       <DesktopIcons onOpen={openTab} />
       {SHAPES.map((shape, i) => <Shape key={i} s={shape} />)}

@@ -290,8 +290,8 @@ footer {
 .welcome-window {
   position: absolute;
   z-index: 40;
-  width: 1430px;
-  height: 890px;
+  width: 568px;
+  height: 352px;
   overflow: hidden;
   border: 2px solid #B7A88F;
   background: rgba(255, 255, 255, 0.72);
@@ -309,22 +309,22 @@ footer {
   position: absolute;
   z-index: 2;
   inset: 0 0 auto;
-  height: 70px;
-  width: 100%;
+  height: 28px;
+  width: 572px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 5px 8px 5px 18px;
+  gap: 6px;
+  padding: 2px 4px 2px 7px;
   border: 2px solid #2A1F33;
   background: linear-gradient(90deg, #1E3AB0 0%, #F2559A 100%);
   color: #FFFFFF;
-  font-size: 30px;
+  font-size: 15px;
   font-weight: 700;
   cursor: move;
   user-select: none;
   touch-action: none;
 }
-.welcome-titlebar > .avatar { width: 42px; height: 42px; }
+.welcome-titlebar > .avatar { width: 18px; height: 18px; }
 .welcome-window-controls { position: absolute; inset: 0; pointer-events: none; }
 .welcome-window-controls button {
   position: absolute;
@@ -438,18 +438,6 @@ footer {
 }
 .welcome-editor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 .welcome-font-size-control { display: grid; grid-template-columns: 1fr 72px; align-items: center; gap: 8px; }
-.welcome-reference {
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  top: 50%;
-  width: 1290px;
-  height: 826px;
-  transform: translate(-50%, -50%);
-  object-fit: none;
-  opacity: 1;
-  pointer-events: none;
-}
 @media (max-width: 700px) {
   .welcome-editor-toggle, .welcome-layout-editor { left: auto; right: 10px; }
 }
