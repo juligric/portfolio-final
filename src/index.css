@@ -1,5 +1,5 @@
 :root {
-  --bg: #FAF6ED;
+  --bg: #FBF6EC;
   --ink: #2A1F33;
 }
 
@@ -12,7 +12,7 @@ body {
   overflow: hidden;
 }
 
-.loading {
+.screen {
   position: relative;
   width: 100vw;
   height: 100vh;
@@ -144,3 +144,204 @@ footer {
 .flower-pink .petal { background: rgba(200, 26, 77, 0.1); }
 .flower-mint { left: 1580px; top: 820px; --len: 296px; --wid: 143px; --rot: 29.7deg; }
 .flower-mint .petal { background: rgba(10, 159, 144, 0.15); }
+
+/* ---------- 2da pantalla: fondo ---------- */
+.bg-circle { position: absolute; border-radius: 50%; }
+.bg-flower { position: absolute; width: 0; height: 0; }
+.bg-petal {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+  transform-origin: 50% 100%;
+}
+
+/* Editor de formas de la segunda pantalla */
+.shape-drag-target { cursor: grab; touch-action: none; }
+.shape-drag-target:active { cursor: grabbing; }
+.shape-drag-target.is-selected .bg-circle { outline: 2px dashed rgba(42, 31, 51, .7); outline-offset: 4px; }
+.shape-drag-target.is-selected .bg-petal { filter: drop-shadow(0 0 2px rgba(42, 31, 51, .65)); }
+.shape-editor {
+  position: absolute;
+  z-index: 10;
+  left: 16px;
+  bottom: 16px;
+  width: 248px;
+  display: grid;
+  gap: 9px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 12px;
+  border: 1px solid rgba(42, 31, 51, .25);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 4px 18px rgba(42, 31, 51, .12);
+  color: var(--ink);
+  font: 13px system-ui, sans-serif;
+}
+.shape-editor label { display: grid; gap: 4px; }
+.shape-editor input, .shape-editor select, .shape-editor button {
+  min-width: 0;
+  width: 100%;
+  padding: 5px 7px;
+  border: 1px solid #c9c1b8;
+  border-radius: 5px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+.shape-editor input[type="color"] { height: 31px; padding: 2px; }
+.shape-editor .editor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.shape-editor button { cursor: pointer; background: #fbf6ec; }
+.shape-editor { bottom: auto; }
+.shape-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: -12px -12px 0;
+  padding: 8px 10px 8px 12px;
+  border-radius: 9px 9px 0 0;
+  background: #f1e9dc;
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+.shape-editor-header button { width: 28px; height: 28px; padding: 0; font-size: 18px; line-height: 1; cursor: pointer; }
+.shape-editor-content { display: grid; gap: 9px; }
+.shape-editor.is-minimized { width: 190px; padding-bottom: 8px; }
+.shape-editor.is-minimized .shape-editor-header { margin-bottom: 0; }
+
+/* Barra inferior de la segunda pantalla */
+.desktop-footer {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42px;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F4ECDD;
+  border-top: 2px solid #FFFFFF;
+  font-family: 'Pixelify Sans', monospace;
+}
+.footer-tabs, .footer-tray { display: flex; align-items: center; }
+.footer-tabs { gap: 8px; height: 100%; }
+.footer-home, .footer-welcome {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  border: 0;
+  font-family: 'Pixelify Sans', monospace;
+  line-height: normal;
+}
+.footer-home {
+  gap: 8px;
+  padding: 4px 30px 4px 8px;
+  background: #F2559A;
+  box-shadow: -2px -2px 0 0 #B23070 inset, 2px 2px 0 0 #FFB3D1 inset;
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 700;
+}
+.footer-home .avatar { width: 20px; height: 20px; image-rendering: pixelated; }
+.footer-welcome {
+  min-width: 190px;
+  padding: 6px 100px 8px 10px;
+  background: #F4ECDD;
+  box-shadow: -2px -2px 0 0 #FFFFFF inset, 2px 2px 0 0 #B7A88F inset;
+  color: #2A1F33;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}
+.footer-tray { height: 100%; gap: 12px; padding: 0 8px; }
+.footer-tray svg { display: block; flex: none; }
+.footer-clock {
+  min-width: 58px;
+  padding-left: 4px;
+  color: #2A1F33;
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: normal;
+  text-align: right;
+}
+@media (max-width: 600px) {
+  .desktop-footer { padding-right: 4px; padding-left: 4px; }
+  .footer-home { padding-right: 10px; }
+  .footer-welcome { min-width: 120px; padding-right: 24px; }
+  .footer-tray { gap: 6px; padding: 0 3px; }
+  .footer-clock { min-width: 48px; font-size: 14px; }
+}
+
+/* El footer se dibuja en la ventana, fuera del escenario escalable. */
+.desktop-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+}
+.footer-reference {
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 42px;
+  object-fit: fill;
+  opacity: .38;
+  pointer-events: none;
+}
+
+.footer-piece { cursor: grab; touch-action: none; }
+.footer-piece:active { cursor: grabbing; }
+.footer-editor {
+  position: absolute;
+  z-index: 200;
+  width: 240px;
+  max-height: 80vh;
+  overflow: auto;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+  border: 1px solid rgba(42, 31, 51, .3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .97);
+  box-shadow: 0 4px 18px rgba(42, 31, 51, .18);
+  color: #2A1F33;
+  font: 13px system-ui, sans-serif;
+}
+.footer-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -10px -10px 0;
+  padding: 7px 9px 7px 10px;
+  border-radius: 7px 7px 0 0;
+  background: #F4ECDD;
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+.footer-editor-header button { width: 26px; height: 24px; cursor: pointer; }
+.footer-editor-body { display: grid; gap: 8px; }
+.footer-editor label { display: grid; gap: 4px; }
+.footer-editor input, .footer-editor select, .footer-editor-body > button {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 6px;
+  border: 1px solid #c9c1b8;
+  border-radius: 4px;
+  background: #fff;
+  color: #2A1F33;
+  font: inherit;
+}
+.footer-editor input[type="color"] { height: 30px; padding: 2px; }
+.footer-editor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.footer-editor-body > button { cursor: pointer; background: #F4ECDD; }
+.footer-editor.is-collapsed { width: 200px; padding-bottom: 8px; }
+.footer-editor.is-collapsed .footer-editor-header { margin-bottom: -3px; }

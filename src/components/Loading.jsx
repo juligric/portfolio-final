@@ -1,25 +1,10 @@
 import { useEffect, useState } from 'react'
 import Avatar from './Avatar.jsx'
+import Stage from './Stage.jsx'
 
 const COLORS = ['#F2559A', '#FF8A2A', '#FFD43B', '#86DCD2'] // rosa, naranja, amarillo, menta
 const BLOCKS = 18
 const PARTS = ['cargando creatividad...', 'compilando patines...', 'esquivando bugs...']
-
-// El diseño es de 1440x900. Todo está medido en esas unidades y el
-// "escenario" se escala para entrar en la ventana (ver .stage en index.css).
-const DESIGN_W = 1440
-const DESIGN_H = 900
-
-function useScale() {
-  const calc = () => Math.min(window.innerWidth / DESIGN_W, window.innerHeight / DESIGN_H)
-  const [scale, setScale] = useState(calc)
-  useEffect(() => {
-    const onResize = () => setScale(calc())
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
-  return scale
-}
 
 // flor = 5 ovalos (petalos) girados alrededor de un mismo centro
 function Flower({ className }) {
@@ -32,15 +17,17 @@ function Flower({ className }) {
   )
 }
 
-export default function Loading() {
-  const scale = useScale()
-
-  // la barra: va sumando un cuadradito de color cada tanto y vuelve a empezar
+export default function Loading({ onDone }) {
+  // la barra: va sumando un cuadradito de color cada tanto; cuando se llena, avisa (onDone)
   const [filled, setFilled] = useState(0)
   useEffect(() => {
-    const id = setInterval(() => setFilled((n) => (n >= BLOCKS + 3 ? 0 : n + 1)), 180)
-    return () => clearInterval(id)
-  }, [])
+    if (filled >= BLOCKS) {
+      const id = setTimeout(onDone, 700)
+      return () => clearTimeout(id)
+    }
+    const id = setTimeout(() => setFilled(filled + 1), 180)
+    return () => clearTimeout(id)
+  }, [filled])
 
   // el texto: aparece parte por parte, desaparece todo y vuelve a aparecer
   const [step, setStep] = useState(0)
@@ -51,8 +38,7 @@ export default function Loading() {
   const visible = step <= PARTS.length ? step : 0
 
   return (
-    <main className="loading">
-      <div className="stage" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
+    <Stage>
         <Flower className="flower-pink" />
         <Flower className="flower-mint" />
         <div className="circle circle-yellow" />
@@ -85,7 +71,6 @@ export default function Loading() {
         </p>
 
         <footer>© 2026 JULI GRIC CORP. TODOS LOS BUGS RESERVADOS.</footer>
-      </div>
-    </main>
+    </Stage>
   )
 }
