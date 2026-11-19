@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import './ventana.css'
 import { useMedidas, avisarCambio } from '../useMedidas.js'
+import { useSalida } from './useSalida.js'
 
 // Marco de ventana: barra de título, menú, botones y arrastrar.
 // medidas = { x, y, ancho, alto } (viene de medidas.js)
 export default function Ventana({ nombre, titulo, icono, menu = [], colores, medidas, onClose, onMinimize, children }) {
   useMedidas() // se redibuja cuando cambian las medidas
+  const salida = useSalida(onClose, onMinimize)
   const [maximizada, setMaximizada] = useState(false)
 
   // Arrastrar la ventana agarrándola de la barra de título
@@ -32,7 +34,8 @@ export default function Ventana({ nombre, titulo, icono, menu = [], colores, med
   return (
     <section
       data-nombre={nombre}
-      className={`ventana${maximizada ? ' es-maximizada' : ''}`}
+      className={`ventana${maximizada ? ' es-maximizada' : ''}${salida.saliendo ? ' saliendo' : ''}`}
+      onAnimationEnd={salida.alTerminar}
       style={{
         left: medidas.x, top: medidas.y, width: medidas.ancho, height: medidas.alto,
         boxShadow: `8px 8px 0 ${colores.sombra}`,
@@ -46,9 +49,9 @@ export default function Ventana({ nombre, titulo, icono, menu = [], colores, med
         {icono && <img src={icono} alt="" draggable="false" />}
         <span>{titulo}</span>
         <div className="ventana-botones">
-          <button type="button" aria-label="Minimizar" onPointerDown={noArrastrar} onClick={onMinimize}>-</button>
+          <button type="button" aria-label="Minimizar" onPointerDown={noArrastrar} onClick={salida.minimizar}>-</button>
           <button type="button" aria-label="Maximizar" onPointerDown={noArrastrar} onClick={() => setMaximizada(!maximizada)}>□</button>
-          <button type="button" aria-label="Cerrar" onPointerDown={noArrastrar} onClick={onClose}>×</button>
+          <button type="button" aria-label="Cerrar" onPointerDown={noArrastrar} onClick={salida.cerrar}>×</button>
         </div>
       </header>
       <div className="ventana-menu">

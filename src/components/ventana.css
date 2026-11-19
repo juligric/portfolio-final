@@ -9,7 +9,23 @@
   border: 2px solid #B7A88F;
   font-family: 'Pixelify Sans', monospace;
   color: #2A1F33;
+  animation: abrir-ventana 0.18s ease-out;
 }
+/* La ventana de Bienvenida usa la misma animación */
+.welcome-window { animation: abrir-ventana 0.18s ease-out; }
+
+/* Al abrirse: aparece y crece un poquito, como en Windows */
+@keyframes abrir-ventana {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+/* Al cerrar o minimizar: se achica un poquito y desaparece */
+@keyframes cerrar-ventana {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.96); }
+}
+.ventana.saliendo, .welcome-window.saliendo { animation: cerrar-ventana 0.15s ease-in forwards; pointer-events: none; }
+
 .ventana.es-maximizada { left: 16px !important; top: 16px !important; width: 1408px !important; height: 820px !important; }
 
 .ventana-barra {

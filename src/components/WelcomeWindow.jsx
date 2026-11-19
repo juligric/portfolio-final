@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import Avatar from './Avatar.jsx'
+import { useSalida } from './useSalida.js'
+import './ventana.css' // animación de abrir y cerrar
 
 const DEFAULT_PARTS = {
   panel: { x: 0, y: 28, width: 160, height: 324 },
@@ -16,6 +18,7 @@ const DEFAULT_PARTS = {
 }
 
 export default function WelcomeWindow({ onClose, onMinimize }) {
+  const salida = useSalida(onClose, onMinimize)
   const [parts] = useState(() => {
     try { return { ...DEFAULT_PARTS, ...JSON.parse(localStorage.getItem('welcome-parts-v3')) } }
     catch { return DEFAULT_PARTS }
@@ -62,7 +65,8 @@ export default function WelcomeWindow({ onClose, onMinimize }) {
 
   return (
     <section
-      className={`welcome-window${maximized ? ' is-maximized' : ''}`}
+      className={`welcome-window${maximized ? ' is-maximized' : ''}${salida.saliendo ? ' saliendo' : ''}`}
+      onAnimationEnd={salida.alTerminar}
       style={{ left: windowPosition.left, top: windowPosition.top, width: windowSize.width, height: windowSize.height }}
       aria-label="Bienvenida a Windows 26"
     >
@@ -70,9 +74,9 @@ export default function WelcomeWindow({ onClose, onMinimize }) {
         <Avatar />
         <span>Bienvenida</span>
         <div className="welcome-window-controls">
-          <button type="button" style={styleFor('minimize')} aria-label="Minimizar" onPointerDown={stopWindowDrag} onClick={onMinimize}>_</button>
+          <button type="button" style={styleFor('minimize')} aria-label="Minimizar" onPointerDown={stopWindowDrag} onClick={salida.minimizar}>_</button>
           <button type="button" style={styleFor('maximize')} aria-label="Maximizar" onPointerDown={stopWindowDrag} onClick={() => setMaximized((value) => !value)}>□</button>
-          <button type="button" style={styleFor('close')} aria-label="Cerrar" onPointerDown={stopWindowDrag} onClick={onClose}>×</button>
+          <button type="button" style={styleFor('close')} aria-label="Cerrar" onPointerDown={stopWindowDrag} onClick={salida.cerrar}>×</button>
         </div>
       </header>
       <div className="welcome-side-panel" style={styleFor('panel')} />
@@ -81,7 +85,7 @@ export default function WelcomeWindow({ onClose, onMinimize }) {
       <h1 className="welcome-heading" style={{ ...styleFor('title'), fontSize: parts.title.fontSize, color: parts.title.color }}>Windows <span>26</span></h1>
       <p className="welcome-description" style={{ ...styleFor('description'), fontSize: parts.description.fontSize, color: parts.description.color }}>Hacé doble clic en cualquier carpeta para conocer a Juli: sus proyectos, títulos y hobbies.</p>
       <p className="welcome-tip" style={{ ...styleFor('tip'), fontSize: parts.tip.fontSize, color: parts.tip.color }}>Tip: Hay secretos escondidos dentro de todo mi Windows. Te desafío a que encuentres todos.</p>
-      <button className="welcome-start" style={{ ...styleFor('start'), fontSize: parts.start.fontSize }} type="button" onClick={onClose}>Empezar</button>
+      <button className="welcome-start" style={{ ...styleFor('start'), fontSize: parts.start.fontSize }} type="button" onClick={salida.cerrar}>Empezar</button>
     </section>
   )
 }
