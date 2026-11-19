@@ -104,17 +104,13 @@ export default function Home() {
     setAbiertas((current) => ({ ...current, welcome: id === 'welcome', [id]: true }))
   }
 
-  // Abrir desde el escritorio. "Sobre mí" abre también la ventana de Fotos.
+  // Abrir desde el escritorio
   const openTab = ({ id, title }) => {
-    const nuevas = [{ id, title }]
-    if (id === 'about') nuevas.push({ id: 'photo', title: 'Fotos' })
-    setOpenTabs((current) => nuevas.reduce(ponerPestana, current))
-    setActiveTab(nuevas.at(-1).id)
-    setAbiertas((current) => {
-      const siguiente = { ...current, welcome: false }
-      nuevas.forEach((tab) => { siguiente[tab.id] = true })
-      return siguiente
-    })
+    setOpenTabs((current) => ponerPestana(current, { id, title }))
+    setActiveTab(id)
+    setAbiertas((current) => ({ ...current, welcome: false, [id]: true }))
+    // "Sobre mí" abre Fotos 0.3 segundos después
+    if (id === 'about') setTimeout(() => openTab({ id: 'photo', title: 'Fotos' }), 300)
   }
 
   const minimizar = (id) => setAbiertas((current) => ({ ...current, [id]: false }))
