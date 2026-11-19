@@ -40,7 +40,7 @@ function Polaroid({ foto }) {
 }
 
 // Ventana "Fotos" con 4 polaroids
-export default function Fotos({ onClose, onMinimize }) {
+export default function Fotos({ onClose, onMinimize, z, onEnfocar }) {
   useMedidas()
   return (
     <Ventana
@@ -52,6 +52,8 @@ export default function Fotos({ onClose, onMinimize }) {
       medidas={fotos.ventana}
       onClose={onClose}
       onMinimize={onMinimize}
+      z={z}
+      onEnfocar={onEnfocar}
     >
       <div style={{
         height: '100%',

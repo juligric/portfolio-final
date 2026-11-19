@@ -265,9 +265,10 @@ footer {
   padding: 6px 12px 8px 10px;
   overflow: hidden;
   border: 0;
-  background: #E7E3D9;
-  box-shadow: -2px -2px 0 0 #F7F5F0 inset, 2px 2px 0 0 #B7A88F inset;
-  color: #5A5260;
+  /* Sin presionar: se ve "salida" (borde claro arriba, oscuro abajo) */
+  background: #F4ECDD;
+  box-shadow: 3px 3px 0 0 #FFFFFF inset, -3px -3px 0 0 #B7A88F inset;
+  color: #2A1F33;
   font-family: 'Pixelify Sans', monospace;
   font-size: 15px;
   font-weight: 500;
@@ -278,9 +279,11 @@ footer {
   cursor: pointer;
 }
 .footer-window-tab.is-active {
+  /* Presionada (la activa): se ve "hundida" y en negrita */
   background: #F4ECDD;
-  box-shadow: -2px -2px 0 0 #FFFFFF inset, 2px 2px 0 0 #B7A88F inset;
+  box-shadow: 3px 3px 0 0 #B7A88F inset, -3px -3px 0 0 #FFFFFF inset;
   color: #2A1F33;
+  font-weight: 700;
 }
 @media (max-width: 600px) {
   .footer-window-tab { width: 125px; }

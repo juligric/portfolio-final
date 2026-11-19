@@ -3,7 +3,7 @@ import { useMedidas } from '../useMedidas.js'
 import { sobreMi, estilo } from '../medidas.js'
 
 // Ventana "Bloc de notas" con el texto de Sobre mí
-export default function SobreMi({ onClose, onMinimize }) {
+export default function SobreMi({ onClose, onMinimize, z, onEnfocar }) {
   useMedidas()
   return (
     <Ventana
@@ -15,6 +15,8 @@ export default function SobreMi({ onClose, onMinimize }) {
       medidas={sobreMi.ventana}
       onClose={onClose}
       onMinimize={onMinimize}
+      z={z}
+      onEnfocar={onEnfocar}
     >
       {/* Hoja blanca */}
       <div style={{

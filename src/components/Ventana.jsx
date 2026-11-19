@@ -5,7 +5,7 @@ import { useSalida } from './useSalida.js'
 
 // Marco de ventana: barra de título, menú, botones y arrastrar.
 // medidas = { x, y, ancho, alto } (viene de medidas.js)
-export default function Ventana({ nombre, titulo, icono, menu = [], colores, medidas, onClose, onMinimize, children }) {
+export default function Ventana({ nombre, titulo, icono, menu = [], colores, medidas, onClose, onMinimize, z, onEnfocar, children }) {
   useMedidas() // se redibuja cuando cambian las medidas
   const salida = useSalida(onClose, onMinimize)
   const [maximizada, setMaximizada] = useState(false)
@@ -36,7 +36,9 @@ export default function Ventana({ nombre, titulo, icono, menu = [], colores, med
       data-nombre={nombre}
       className={`ventana${maximizada ? ' es-maximizada' : ''}${salida.saliendo ? ' saliendo' : ''}`}
       onAnimationEnd={salida.alTerminar}
+      onPointerDown={onEnfocar}
       style={{
+        zIndex: z,
         left: medidas.x, top: medidas.y, width: medidas.ancho, height: medidas.alto,
         boxShadow: `8px 8px 0 ${colores.sombra}`,
       }}
@@ -54,9 +56,11 @@ export default function Ventana({ nombre, titulo, icono, menu = [], colores, med
           <button type="button" aria-label="Cerrar" onPointerDown={noArrastrar} onClick={salida.cerrar}>×</button>
         </div>
       </header>
-      <div className="ventana-menu">
-        {menu.map((item) => <span key={item}>{item}</span>)}
-      </div>
+      {menu.length > 0 && (
+        <div className="ventana-menu">
+          {menu.map((item) => <span key={item}>{item}</span>)}
+        </div>
+      )}
       <div className="ventana-cuerpo">{children}</div>
     </section>
   )

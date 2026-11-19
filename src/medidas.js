@@ -17,6 +17,12 @@ export const fotos = {
   separacion: 16,
 }
 
+export const terminal = {
+  ventana: { x: 377, y: 99, ancho: 676, alto: 692 },
+  margenInterno: 18,
+  texto: { tamano: 25, interlineado: 1.04 },
+}
+
 export const estilo = {
   fuenteTitulo: "'Pixelify Sans', monospace",
   fuenteTexto: "'VT323', monospace",

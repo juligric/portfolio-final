@@ -5,6 +5,8 @@ import DesktopIcons from './DesktopIcons.jsx'
 import WelcomeWindow from './WelcomeWindow.jsx'
 import SobreMi from './SobreMi.jsx'
 import Fotos from './Fotos.jsx'
+import Terminal from './Terminal.jsx'
+import Referencia from '../dev/Referencia.jsx' // DEV: borrar antes del merge
 
 // Fondo de la 2da pantalla (1440 x 900).
 // Círculos: left/top = esquina de arriba a la izquierda, size = diámetro.
@@ -93,34 +95,48 @@ export default function Home() {
   const [openTabs, setOpenTabs] = useState([{ id: 'welcome', title: 'Bienvenida' }])
   const [activeTab, setActiveTab] = useState('welcome')
 
-  // Pone la pestaña al final de la lista (= la activa)
-  const ponerPestana = (lista, tab) => [...lista.filter((t) => t.id !== tab.id), lista.find((t) => t.id === tab.id) ?? tab]
+  // orden = pila de ventanas: la última es la que está arriba
+  const [orden, setOrden] = useState(['welcome'])
+  const z = (id) => 40 + orden.indexOf(id)
+
+  // Pasa la ventana arriba de todo y marca su pestaña como activa
+  const traer = (id) => {
+    setActiveTab(id)
+    setOrden((current) => [...current.filter((x) => x !== id), id])
+  }
 
   const activateTab = (id) => {
-    const tab = openTabs.find((item) => item.id === id)
-    if (!tab) return
-    setOpenTabs((current) => ponerPestana(current, tab))
-    setActiveTab(id)
+    if (!openTabs.some((tab) => tab.id === id)) return
     setAbiertas((current) => ({ ...current, welcome: id === 'welcome', [id]: true }))
+    traer(id)
   }
 
   // Abrir desde el escritorio
   const openTab = ({ id, title }) => {
-    setOpenTabs((current) => ponerPestana(current, { id, title }))
-    setActiveTab(id)
+    setOpenTabs((current) => (current.some((tab) => tab.id === id) ? current : [...current, { id, title }]))
     setAbiertas((current) => ({ ...current, welcome: false, [id]: true }))
+    traer(id)
     // "Sobre mí" abre Fotos 0.3 segundos después
     if (id === 'about') setTimeout(() => openTab({ id: 'photo', title: 'Fotos' }), 300)
   }
 
-  const minimizar = (id) => setAbiertas((current) => ({ ...current, [id]: false }))
+  // Después de minimizar o cerrar, la activa es la que queda arriba
+  const quedaArriba = (id) => orden.filter((x) => x !== id && abiertas[x]).at(-1) ?? null
+
+  const minimizar = (id) => {
+    setAbiertas((current) => ({ ...current, [id]: false }))
+    setActiveTab(quedaArriba(id))
+  }
 
   const cerrar = (id) => {
-    const remaining = openTabs.filter((tab) => tab.id !== id)
     setAbiertas((current) => ({ ...current, [id]: false }))
-    setOpenTabs(remaining)
-    setActiveTab(remaining.at(-1)?.id ?? null)
+    setOpenTabs((current) => current.filter((tab) => tab.id !== id))
+    setOrden((current) => current.filter((x) => x !== id))
+    setActiveTab(quedaArriba(id))
   }
+
+  // Props que necesita cada ventana
+  const props = (id) => ({ onClose: () => cerrar(id), onMinimize: () => minimizar(id), z: z(id), onEnfocar: () => traer(id) })
 
   return (
     <Stage overlay={<>
@@ -128,9 +144,11 @@ export default function Home() {
     </>}>
       <DesktopIcons onOpen={openTab} />
       {SHAPES.map((shape, i) => <Shape key={i} s={shape} />)}
-      {abiertas.welcome && <WelcomeWindow onClose={() => cerrar('welcome')} onMinimize={() => minimizar('welcome')} />}
-      {abiertas.about && <SobreMi onClose={() => cerrar('about')} onMinimize={() => minimizar('about')} />}
-      {abiertas.photo && <Fotos onClose={() => cerrar('photo')} onMinimize={() => minimizar('photo')} />}
+      {abiertas.welcome && <WelcomeWindow {...props('welcome')} />}
+      {abiertas.about && <SobreMi {...props('about')} />}
+      {abiertas.terminal && <Terminal {...props('terminal')} />}
+      {abiertas.photo && <Fotos {...props('photo')} />}
+      {import.meta.env.DEV && <Referencia src="/dev/terminal-referencia.png" />}
     </Stage>
   )
 }

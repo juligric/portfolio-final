@@ -17,7 +17,7 @@ const DEFAULT_PARTS = {
   close: { x: 494, y: 3, width: 22, height: 22 },
 }
 
-export default function WelcomeWindow({ onClose, onMinimize }) {
+export default function WelcomeWindow({ onClose, onMinimize, z, onEnfocar }) {
   const salida = useSalida(onClose, onMinimize)
   const [parts] = useState(() => {
     try { return { ...DEFAULT_PARTS, ...JSON.parse(localStorage.getItem('welcome-parts-v3')) } }
@@ -37,6 +37,7 @@ export default function WelcomeWindow({ onClose, onMinimize }) {
     if (event.button !== 0) return
     event.preventDefault()
     event.stopPropagation()
+    onEnfocar?.()
     const scale = event.currentTarget.closest('.stage').getBoundingClientRect().width / 1440
     const startX = event.clientX
     const startY = event.clientY
@@ -67,7 +68,8 @@ export default function WelcomeWindow({ onClose, onMinimize }) {
     <section
       className={`welcome-window${maximized ? ' is-maximized' : ''}${salida.saliendo ? ' saliendo' : ''}`}
       onAnimationEnd={salida.alTerminar}
-      style={{ left: windowPosition.left, top: windowPosition.top, width: windowSize.width, height: windowSize.height }}
+      onPointerDown={onEnfocar}
+      style={{ zIndex: z, left: windowPosition.left, top: windowPosition.top, width: windowSize.width, height: windowSize.height }}
       aria-label="Bienvenida a Windows 26"
     >
       <header className="welcome-titlebar" style={styleFor('titlebar')} onPointerDown={dragWindow}>
