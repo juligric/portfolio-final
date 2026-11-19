@@ -1,4 +1,5 @@
 import Ventana from './Ventana.jsx'
+import { useMedidas } from '../useMedidas.js'
 import { fotos, estilo } from '../medidas.js'
 
 // Cada foto: color de relleno (hasta que pongas la foto real), texto y giro.
@@ -40,8 +41,10 @@ function Polaroid({ foto }) {
 
 // Ventana "Fotos" con 4 polaroids
 export default function Fotos({ onClose, onMinimize }) {
+  useMedidas()
   return (
     <Ventana
+      nombre="fotos"
       titulo="Fotos"
       icono="/icons/photobooth.svg"
       menu={['Archivo', 'Ver', 'Presentación']}

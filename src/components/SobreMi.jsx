@@ -1,10 +1,13 @@
 import Ventana from './Ventana.jsx'
+import { useMedidas } from '../useMedidas.js'
 import { sobreMi, estilo } from '../medidas.js'
 
 // Ventana "Bloc de notas" con el texto de Sobre mí
 export default function SobreMi({ onClose, onMinimize }) {
+  useMedidas()
   return (
     <Ventana
+      nombre="sobreMi"
       titulo="sobre_mi.txt - Bloc de notas"
       icono="/icons/sobre-mi.svg"
       menu={['Archivo', 'Edición', 'Formato', 'Ver', 'Ayuda']}

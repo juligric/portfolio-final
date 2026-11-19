@@ -5,7 +5,6 @@ import DesktopIcons from './DesktopIcons.jsx'
 import WelcomeWindow from './WelcomeWindow.jsx'
 import SobreMi from './SobreMi.jsx'
 import Fotos from './Fotos.jsx'
-import Referencia from '../dev/Referencia.jsx' // DEV: borrar antes del merge
 
 // Fondo de la 2da pantalla (1440 x 900).
 // Círculos: left/top = esquina de arriba a la izquierda, size = diámetro.
@@ -136,7 +135,6 @@ export default function Home() {
       {abiertas.welcome && <WelcomeWindow onClose={() => cerrar('welcome')} onMinimize={() => minimizar('welcome')} />}
       {abiertas.about && <SobreMi onClose={() => cerrar('about')} onMinimize={() => minimizar('about')} />}
       {abiertas.photo && <Fotos onClose={() => cerrar('photo')} onMinimize={() => minimizar('photo')} />}
-      {import.meta.env.DEV && <Referencia src="/dev/sobre-mi-referencia.png" />}
     </Stage>
   )
 }

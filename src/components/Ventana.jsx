@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import './ventana.css'
+import { useMedidas, avisarCambio } from '../useMedidas.js'
 
 // Marco de ventana: barra de título, menú, botones y arrastrar.
 // medidas = { x, y, ancho, alto } (viene de medidas.js)
-export default function Ventana({ titulo, icono, menu = [], colores, medidas, onClose, onMinimize, children }) {
-  const [pos, setPos] = useState({ x: medidas.x, y: medidas.y })
+export default function Ventana({ nombre, titulo, icono, menu = [], colores, medidas, onClose, onMinimize, children }) {
+  useMedidas() // se redibuja cuando cambian las medidas
   const [maximizada, setMaximizada] = useState(false)
 
   // Arrastrar la ventana agarrándola de la barra de título
@@ -12,11 +13,12 @@ export default function Ventana({ titulo, icono, menu = [], colores, medidas, on
     if (e.button !== 0) return
     e.preventDefault()
     const escala = e.currentTarget.closest('.stage').getBoundingClientRect().width / 1440
-    const inicio = { mouseX: e.clientX, mouseY: e.clientY, x: pos.x, y: pos.y }
-    const mover = (m) => setPos({
-      x: inicio.x + (m.clientX - inicio.mouseX) / escala,
-      y: inicio.y + (m.clientY - inicio.mouseY) / escala,
-    })
+    const inicio = { mouseX: e.clientX, mouseY: e.clientY, x: medidas.x, y: medidas.y }
+    const mover = (m) => {
+      medidas.x = Math.round(inicio.x + (m.clientX - inicio.mouseX) / escala)
+      medidas.y = Math.round(inicio.y + (m.clientY - inicio.mouseY) / escala)
+      avisarCambio()
+    }
     const soltar = () => {
       window.removeEventListener('pointermove', mover)
       window.removeEventListener('pointerup', soltar)
@@ -29,9 +31,10 @@ export default function Ventana({ titulo, icono, menu = [], colores, medidas, on
 
   return (
     <section
+      data-nombre={nombre}
       className={`ventana${maximizada ? ' es-maximizada' : ''}`}
       style={{
-        left: pos.x, top: pos.y, width: medidas.ancho, height: medidas.alto,
+        left: medidas.x, top: medidas.y, width: medidas.ancho, height: medidas.alto,
         boxShadow: `8px 8px 0 ${colores.sombra}`,
       }}
     >
