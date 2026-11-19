@@ -1,0 +1,46 @@
+/* Marco de ventana estilo Windows (se usa en Bloc de notas, Fotos, etc.) */
+.ventana {
+  position: absolute;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  background: #F4ECDD;
+  border: 2px solid #B7A88F;
+  font-family: 'Pixelify Sans', monospace;
+  color: #2A1F33;
+}
+.ventana.es-maximizada { left: 16px !important; top: 16px !important; width: 1408px !important; height: 820px !important; }
+
+.ventana-barra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 6px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}
+.ventana-barra img { width: 16px; height: 20px; image-rendering: pixelated; }
+.ventana-barra span { flex: 1; }
+
+.ventana-botones { display: flex; gap: 4px; }
+.ventana-botones button {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  background: #F4ECDD;
+  box-shadow: -2px -2px 0 0 #B7A88F inset, 2px 2px 0 0 #FFFFFF inset;
+  color: #2A1F33;
+  font: 700 14px 'Pixelify Sans', monospace;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ventana-menu { display: flex; gap: 22px; padding: 8px 8px 6px; font-size: 14px; }
+
+.ventana-cuerpo { flex: 1; min-height: 0; overflow: hidden; }
