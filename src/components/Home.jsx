@@ -6,7 +6,6 @@ import WelcomeWindow from './WelcomeWindow.jsx'
 import SobreMi from './SobreMi.jsx'
 import Fotos from './Fotos.jsx'
 import Terminal from './Terminal.jsx'
-import Referencia from '../dev/Referencia.jsx' // DEV: borrar antes del merge
 
 // Fondo de la 2da pantalla (1440 x 900).
 // Círculos: left/top = esquina de arriba a la izquierda, size = diámetro.
@@ -148,7 +147,6 @@ export default function Home() {
       {abiertas.about && <SobreMi {...props('about')} />}
       {abiertas.terminal && <Terminal {...props('terminal')} />}
       {abiertas.photo && <Fotos {...props('photo')} />}
-      {import.meta.env.DEV && <Referencia src="/dev/terminal-referencia.png" />}
     </Stage>
   )
 }
