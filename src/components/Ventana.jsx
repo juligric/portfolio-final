@@ -5,10 +5,10 @@ import { useSalida } from './useSalida.js'
 
 // Marco de ventana: barra de título, menú, botones y arrastrar.
 // medidas = { x, y, ancho, alto } (viene de medidas.js)
-export default function Ventana({ nombre, titulo, icono, menu = [], colores, medidas, onClose, onMinimize, z, onEnfocar, children }) {
+export default function Ventana({ nombre, titulo, icono, menu = [], colores, medidas, onClose, onMinimize, z, onEnfocar, maximizada: abrirMaximizada = false, children }) {
   useMedidas() // se redibuja cuando cambian las medidas
   const salida = useSalida(onClose, onMinimize)
-  const [maximizada, setMaximizada] = useState(false)
+  const [maximizada, setMaximizada] = useState(abrirMaximizada) // abrirMaximizada: se abre ya maximizada
 
   // Arrastrar la ventana agarrándola de la barra de título
   const arrastrar = (e) => {
@@ -39,6 +39,7 @@ export default function Ventana({ nombre, titulo, icono, menu = [], colores, med
       onPointerDown={onEnfocar}
       style={{
         zIndex: z,
+        '--zoom': maximizada ? 1.8 : 1, // las ventanas pueden usarlo para agrandar su contenido al maximizar
         left: medidas.x, top: medidas.y, width: medidas.ancho, height: medidas.alto,
         boxShadow: `8px 8px 0 ${colores.sombra}`,
       }}

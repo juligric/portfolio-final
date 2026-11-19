@@ -51,6 +51,15 @@ export const panelControl = {
   texto: { tamano: 16 },
 }
 
+// Ventana "Photobooth" (cámara con filtros)
+export const photobooth = {
+  ventana: { x: 396, y: 215, ancho: 640, alto: 462 },
+  margenInterno: 16,
+  // La cámara ocupa todo el espacio que sobra (así se agranda al maximizar)
+  miniatura: { alto: 86, separacion: 13 },  // las 3 fotos de abajo
+  boton: { ancho: 176, alto: 31, separacion: 9 },  // botones de filtros
+}
+
 export const estilo = {
   fuenteTitulo: "'Pixelify Sans', monospace",
   fuenteTexto: "'VT323', monospace",
