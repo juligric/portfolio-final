@@ -7,6 +7,7 @@ import SobreMi from './SobreMi.jsx'
 import Fotos from './Fotos.jsx'
 import Terminal from './Terminal.jsx'
 import Proyectos from './Proyectos.jsx'
+import PanelControl from './PanelControl.jsx'
 import Proyecto from './Proyecto.jsx'
 import { PROYECTOS } from '../proyectos.js'
 
@@ -119,7 +120,7 @@ export default function Home() {
     setAbiertas((current) => ({ ...current, welcome: false, [id]: true }))
     traer(id)
     // "Sobre mí" abre Fotos 0.3 segundos después
-    if (id === 'about') setTimeout(() => openTab({ id: 'photo', title: 'Fotos' }), 300)
+    if (id === 'about') setTimeout(() => openTab({ id: 'fotos', title: 'Fotos' }), 300)
   }
 
   // Después de minimizar o cerrar, la activa es la que queda arriba
@@ -149,7 +150,8 @@ export default function Home() {
       {abiertas.welcome && <WelcomeWindow {...props('welcome')} />}
       {abiertas.about && <SobreMi {...props('about')} />}
       {abiertas.terminal && <Terminal {...props('terminal')} />}
-      {abiertas.photo && <Fotos {...props('photo')} />}
+      {abiertas.fotos && <Fotos {...props('fotos')} />}
+      {abiertas.control && <PanelControl {...props('control')} />}
       {abiertas.projects && <Proyectos {...props('projects')} onAbrir={(p) => openTab({ id: p.id, title: p.nombre })} />}
       {PROYECTOS.map((p) => abiertas[p.id] && <Proyecto key={p.id} proyecto={p} {...props(p.id)} />)}
     </Stage>

@@ -41,6 +41,16 @@ export const proyecto = {
   texto: { tamano: 16 },
 }
 
+// Ventana "Panel de control" (lista de programas y nivel)
+export const panelControl = {
+  ventana: { x: 366, y: 88, ancho: 700, alto: 716 },
+  margenInterno: 14,
+  columnas: { icono: 36, usoCorrido: 30 }, // usoCorrido = cuánto se corre a la izquierda la columna del medio
+  fila: { alto: 46 },
+  cuadrito: { ancho: 20, alto: 17, separacion: 2 },
+  texto: { tamano: 16 },
+}
+
 export const estilo = {
   fuenteTitulo: "'Pixelify Sans', monospace",
   fuenteTexto: "'VT323', monospace",
