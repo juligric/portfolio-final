@@ -70,6 +70,21 @@ export const hobbies = {
   cartel: { alto: 102 },   // cartel amarillo de abajo
 }
 
+// Ventana "Patín Run" (el juego)
+export const patinRun = {
+  ventana: { x: 316, y: 224, ancho: 800, alto: 443 },
+}
+
+// Números del juego (para ajustar qué tan difícil es)
+export const juego = {
+  gravedad: 0.8,            // qué rápido cae después de saltar
+  salto: 16,                // qué tan fuerte salta
+  velocidadInicial: 5,      // velocidad al empezar
+  velocidadMaxima: 11,      // velocidad máxima
+  aceleracion: 0.0015,      // cuánto acelera con el tiempo
+  puntosMariquita: 25,      // puntos por cada mariquita
+}
+
 export const estilo = {
   fuenteTitulo: "'Pixelify Sans', monospace",
   fuenteTexto: "'VT323', monospace",
