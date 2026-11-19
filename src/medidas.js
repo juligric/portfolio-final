@@ -23,6 +23,24 @@ export const terminal = {
   texto: { tamano: 25, interlineado: 1.04 },
 }
 
+// Ventana "Proyectos" (la carpeta con los 11 íconos)
+export const proyectos = {
+  ventana: { x: 338, y: 110, ancho: 756, alto: 672 },
+  margenInterno: 14,
+  grilla: { columna: 138, fila: 140 },
+  texto: { tamano: 14 },
+}
+
+// Ventana de cada proyecto (Darito, LAIKA, etc.). El alto de cada una está en proyectos.js
+export const proyecto = {
+  ventana: { x: 406, ancho: 620 },
+  margenInterno: 22,
+  media: { alto: 192 },
+  titulo: { tamano: 36 },
+  subtitulo: { tamano: 16 },
+  texto: { tamano: 16 },
+}
+
 export const estilo = {
   fuenteTitulo: "'Pixelify Sans', monospace",
   fuenteTexto: "'VT323', monospace",

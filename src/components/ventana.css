@@ -41,7 +41,7 @@
   user-select: none;
   touch-action: none;
 }
-.ventana-barra img { width: 16px; height: 20px; image-rendering: pixelated; }
+.ventana-barra img { width: 18px; height: 20px; object-fit: contain; image-rendering: pixelated; }
 .ventana-barra span { flex: 1; }
 
 .ventana-botones { display: flex; gap: 4px; }

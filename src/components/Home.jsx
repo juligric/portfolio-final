@@ -6,6 +6,9 @@ import WelcomeWindow from './WelcomeWindow.jsx'
 import SobreMi from './SobreMi.jsx'
 import Fotos from './Fotos.jsx'
 import Terminal from './Terminal.jsx'
+import Proyectos from './Proyectos.jsx'
+import Proyecto from './Proyecto.jsx'
+import { PROYECTOS } from '../proyectos.js'
 
 // Fondo de la 2da pantalla (1440 x 900).
 // Círculos: left/top = esquina de arriba a la izquierda, size = diámetro.
@@ -147,6 +150,8 @@ export default function Home() {
       {abiertas.about && <SobreMi {...props('about')} />}
       {abiertas.terminal && <Terminal {...props('terminal')} />}
       {abiertas.photo && <Fotos {...props('photo')} />}
+      {abiertas.projects && <Proyectos {...props('projects')} onAbrir={(p) => openTab({ id: p.id, title: p.nombre })} />}
+      {PROYECTOS.map((p) => abiertas[p.id] && <Proyecto key={p.id} proyecto={p} {...props(p.id)} />)}
     </Stage>
   )
 }
