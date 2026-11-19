@@ -71,84 +71,6 @@ const FOOTER_PARTS = {
 
 export default function Footer() {
   const [time, setTime] = useState(getTime)
-  const [parts, setParts] = useState(() => {
-    try { return { ...FOOTER_PARTS, ...JSON.parse(localStorage.getItem('footer-parts-v2')) } }
-    catch { return FOOTER_PARTS }
-  })
-  const [selected, setSelected] = useState('bar')
-  const [editorOpen, setEditorOpen] = useState(true)
-  const [editorPos, setEditorPos] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('footer-editor-position')) ?? { left: 16, top: 80 } }
-    catch { return { left: 16, top: 80 } }
-  })
-  const [copied, setCopied] = useState(false)
-
-  const updatePart = (name, changes) => {
-    setParts((current) => {
-      const next = { ...current, [name]: { ...current[name], ...changes } }
-      localStorage.setItem('footer-parts-v2', JSON.stringify(next))
-      return next
-    })
-  }
-
-  const dragPart = (event, name) => {
-    if (event.button !== 0) return
-    event.preventDefault()
-    event.stopPropagation()
-    setSelected(name)
-    const initial = parts[name]
-    const startX = event.clientX
-    const startY = event.clientY
-    const move = (e) => updatePart(name, {
-      x: initial.x + e.clientX - startX,
-      y: initial.y + e.clientY - startY,
-    })
-    const done = () => {
-      window.removeEventListener('pointermove', move)
-      window.removeEventListener('pointerup', done)
-    }
-    window.addEventListener('pointermove', move)
-    window.addEventListener('pointerup', done)
-  }
-
-  const partStyle = (name) => {
-    const part = parts[name]
-    return {
-      width: part.width,
-      height: part.height,
-      background: part.bg,
-      color: part.color,
-      fontSize: part.fontSize,
-      transform: `translate(${part.x}px, ${part.y}px)`,
-    }
-  }
-
-  const active = parts[selected]
-  const copyCode = async () => {
-    await navigator.clipboard.writeText(`const FOOTER_PARTS = ${JSON.stringify(parts, null, 2)}`)
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1800)
-  }
-  const dragEditor = (event) => {
-    if (event.button !== 0 || event.target.closest('button')) return
-    event.preventDefault()
-    const x = event.clientX
-    const y = event.clientY
-    const initial = editorPos
-    const move = (e) => {
-      const next = { left: initial.left + e.clientX - x, top: initial.top + e.clientY - y }
-      setEditorPos(next)
-      localStorage.setItem('footer-editor-position', JSON.stringify(next))
-    }
-    const done = () => {
-      window.removeEventListener('pointermove', move)
-      window.removeEventListener('pointerup', done)
-    }
-    window.addEventListener('pointermove', move)
-    window.addEventListener('pointerup', done)
-  }
-
-  const partNames = { bar: 'Barra', home: 'Inicio', welcome: 'Bienvenida', face: 'Dibujo 1', skate: 'Dibujo 2', clock: 'Hora' }
 
   useEffect(() => {
     const timer = window.setInterval(() => setTime(getTime()), 15000)
@@ -156,50 +78,23 @@ export default function Footer() {
   }, [])
 
   return (
-    <>
     <nav
       className="desktop-footer"
       aria-label="Barra inferior"
-      style={{ width: parts.bar.width, height: parts.bar.height, background: parts.bar.bg, transform: `translate(${parts.bar.x}px, ${parts.bar.y}px)` }}
-      onPointerDown={(e) => { if (e.target === e.currentTarget) dragPart(e, 'bar') }}
+      style={{ width: FOOTER_PARTS.bar.width, height: FOOTER_PARTS.bar.height, background: FOOTER_PARTS.bar.bg, transform: `translate(${FOOTER_PARTS.bar.x}px, ${FOOTER_PARTS.bar.y}px)` }}
     >
       <div className="footer-tabs">
-        <button className="footer-home footer-piece" type="button" style={partStyle('home')} onPointerDown={(e) => dragPart(e, 'home')}>
+        <button className="footer-home" type="button" style={{ width: FOOTER_PARTS.home.width, height: FOOTER_PARTS.home.height, background: FOOTER_PARTS.home.bg, color: FOOTER_PARTS.home.color, fontSize: FOOTER_PARTS.home.fontSize, transform: `translate(${FOOTER_PARTS.home.x}px, ${FOOTER_PARTS.home.y}px)` }}>
           <Avatar />
           <span>Inicio</span>
         </button>
-        <button className="footer-welcome footer-piece" type="button" style={partStyle('welcome')} onPointerDown={(e) => dragPart(e, 'welcome')}>Bienvenida</button>
+        <button className="footer-welcome" type="button" style={{ width: FOOTER_PARTS.welcome.width, height: FOOTER_PARTS.welcome.height, background: FOOTER_PARTS.welcome.bg, color: FOOTER_PARTS.welcome.color, fontSize: FOOTER_PARTS.welcome.fontSize, transform: `translate(${FOOTER_PARTS.welcome.x}px, ${FOOTER_PARTS.welcome.y}px)` }}>Bienvenida</button>
       </div>
       <div className="footer-tray">
-        <span className="footer-piece" style={partStyle('face')} onPointerDown={(e) => dragPart(e, 'face')}><PixelFace /></span>
-        <span className="footer-piece" style={partStyle('skate')} onPointerDown={(e) => dragPart(e, 'skate')}><PixelSkate /></span>
-        <time className="footer-clock footer-piece" style={partStyle('clock')} onPointerDown={(e) => dragPart(e, 'clock')}>{time}</time>
+        <span style={{ width: FOOTER_PARTS.face.width, height: FOOTER_PARTS.face.height, transform: `translate(${FOOTER_PARTS.face.x}px, ${FOOTER_PARTS.face.y}px)` }}><PixelFace /></span>
+        <span style={{ width: FOOTER_PARTS.skate.width, height: FOOTER_PARTS.skate.height, transform: `translate(${FOOTER_PARTS.skate.x}px, ${FOOTER_PARTS.skate.y}px)` }}><PixelSkate /></span>
+        <time className="footer-clock" style={{ width: FOOTER_PARTS.clock.width, height: FOOTER_PARTS.clock.height, color: FOOTER_PARTS.clock.color, fontSize: FOOTER_PARTS.clock.fontSize, transform: `translate(${FOOTER_PARTS.clock.x}px, ${FOOTER_PARTS.clock.y}px)` }}>{time}</time>
       </div>
     </nav>
-    <aside className={`footer-editor${editorOpen ? '' : ' is-collapsed'}`} style={{ left: editorPos.left, top: editorPos.top }} onPointerDown={(e) => e.stopPropagation()}>
-      <header className="footer-editor-header" onPointerDown={dragEditor}>
-        <strong>Editor del footer</strong>
-        <button type="button" onClick={() => setEditorOpen((open) => !open)}>{editorOpen ? '−' : '+'}</button>
-      </header>
-      {editorOpen && <div className="footer-editor-body">
-        <label>Componente
-          <select value={selected} onChange={(e) => setSelected(e.target.value)}>
-            {Object.entries(partNames).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-          </select>
-        </label>
-        <div className="footer-editor-grid">
-          <label>X <input type="number" value={active.x} onChange={(e) => updatePart(selected, { x: Number(e.target.value) })} /></label>
-          <label>Y <input type="number" value={active.y} onChange={(e) => updatePart(selected, { y: Number(e.target.value) })} /></label>
-          <label>Ancho <input type="number" value={active.width === '100%' ? window.innerWidth : active.width} onChange={(e) => updatePart(selected, { width: Number(e.target.value) })} /></label>
-          <label>Alto <input type="number" value={active.height} onChange={(e) => updatePart(selected, { height: Number(e.target.value) })} /></label>
-        </div>
-        {active.bg && <label>Fondo <input type="color" value={active.bg} onChange={(e) => updatePart(selected, { bg: e.target.value })} /></label>}
-        {active.color && <label>Texto <input type="color" value={active.color} onChange={(e) => updatePart(selected, { color: e.target.value })} /></label>}
-        {active.fontSize && <label>Tamaño de letra <input type="number" value={active.fontSize} onChange={(e) => updatePart(selected, { fontSize: Number(e.target.value) })} /></label>}
-        <button type="button" onClick={() => { localStorage.removeItem('footer-parts-v2'); setParts(FOOTER_PARTS) }}>Restablecer footer</button>
-        <button type="button" onClick={copyCode}>{copied ? '¡Código copiado!' : 'Copiar diseño al código'}</button>
-      </div>}
-    </aside>
-    </>
   )
 }
