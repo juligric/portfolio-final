@@ -5,7 +5,7 @@ import { useSalida } from './useSalida.js'
 
 // Marco de ventana: barra de título, menú, botones y arrastrar.
 // medidas = { x, y, ancho, alto } (viene de medidas.js)
-export default function Ventana({ nombre, titulo, icono, menu = [], colores, medidas, onClose, onMinimize, z, onEnfocar, maximizada: abrirMaximizada = false, children }) {
+export default function Ventana({ nombre, titulo, icono, menu = [], colores, medidas, onClose, onMinimize, z, onEnfocar, maximizada: abrirMaximizada = false, sinMaximizar = false, children }) {
   useMedidas() // se redibuja cuando cambian las medidas
   const salida = useSalida(onClose, onMinimize)
   const [maximizada, setMaximizada] = useState(abrirMaximizada) // abrirMaximizada: se abre ya maximizada
@@ -53,7 +53,7 @@ export default function Ventana({ nombre, titulo, icono, menu = [], colores, med
         <span>{titulo}</span>
         <div className="ventana-botones">
           <button type="button" aria-label="Minimizar" onPointerDown={noArrastrar} onClick={salida.minimizar}>-</button>
-          <button type="button" aria-label="Maximizar" onPointerDown={noArrastrar} onClick={() => setMaximizada(!maximizada)}>□</button>
+          <button type="button" aria-label="Maximizar" disabled={sinMaximizar} onPointerDown={noArrastrar} onClick={() => setMaximizada(!maximizada)}>□</button>
           <button type="button" aria-label="Cerrar" onPointerDown={noArrastrar} onClick={salida.cerrar}>×</button>
         </div>
       </header>

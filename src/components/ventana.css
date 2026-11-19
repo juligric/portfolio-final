@@ -57,6 +57,14 @@
   cursor: pointer;
 }
 
+/* Botón desactivado (ej: maximizar): gris y "hundido", no se puede tocar */
+.ventana-botones button:disabled {
+  color: #B7A88F;
+  box-shadow: 2px 2px 0 0 #B7A88F inset, -2px -2px 0 0 #FFFFFF inset;
+  cursor: default;
+  pointer-events: none;
+}
+
 .ventana-menu { display: flex; gap: 22px; padding: 8px 8px 6px; font-size: 14px; }
 
 .ventana-cuerpo { flex: 1; min-height: 0; overflow: hidden; }

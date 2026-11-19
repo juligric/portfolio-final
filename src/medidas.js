@@ -60,6 +60,16 @@ export const photobooth = {
   boton: { ancho: 176, alto: 31, separacion: 9 },  // botones de filtros
 }
 
+// Ventana "Hobbies" (2 tarjetas y un cartel amarillo)
+export const hobbies = {
+  ventana: { x: 386, y: 121, ancho: 660, alto: 649 },
+  margenInterno: 17,
+  separacion: 14,          // espacio entre las tarjetas
+  titulo: { tamano: 28 },
+  texto: { tamano: 17 },
+  cartel: { alto: 102 },   // cartel amarillo de abajo
+}
+
 export const estilo = {
   fuenteTitulo: "'Pixelify Sans', monospace",
   fuenteTexto: "'VT323', monospace",
