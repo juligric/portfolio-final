@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import Stage from './Stage.jsx'
 import Footer from './Footer.jsx'
 import DesktopIcons from './DesktopIcons.jsx'
+import WelcomeWindow from './WelcomeWindow.jsx'
 
 // Fondo de la 2da pantalla (1440 x 900).
 // Círculos: left/top = esquina de arriba a la izquierda, size = diámetro.
@@ -84,10 +86,43 @@ function Shape({ s }) {
 }
 
 export default function Home() {
+  const [welcomeOpen, setWelcomeOpen] = useState(true)
+  const showWelcomeReference = !window.location.search.includes('welcome-ref=0')
+  const [openTabs, setOpenTabs] = useState([{ id: 'welcome', title: 'Bienvenida' }])
+  const [activeTab, setActiveTab] = useState('welcome')
+
+  const activateTab = (id) => {
+    const tab = openTabs.find((item) => item.id === id)
+    if (!tab) return
+    setOpenTabs((current) => [...current.filter((item) => item.id !== id), tab])
+    setActiveTab(id)
+    setWelcomeOpen(id === 'welcome')
+  }
+
+  const openTab = ({ id, title }) => {
+    setOpenTabs((current) => {
+      const existing = current.find((item) => item.id === id)
+      return [...current.filter((item) => item.id !== id), existing ?? { id, title }]
+    })
+    setActiveTab(id)
+    setWelcomeOpen(false)
+  }
+
+  const closeWelcome = () => {
+    const remaining = openTabs.filter((tab) => tab.id !== 'welcome')
+    setWelcomeOpen(false)
+    setOpenTabs(remaining)
+    setActiveTab(remaining.at(-1)?.id ?? null)
+  }
+
   return (
-    <Stage overlay={<Footer />}>
-      <DesktopIcons />
+    <Stage overlay={<>
+      <Footer tabs={openTabs} activeTab={activeTab} onSelectTab={activateTab} />
+      {welcomeOpen && showWelcomeReference && <img className="welcome-reference" src="/bienvenida-referencia.png" alt="" />}
+    </>}>
+      <DesktopIcons onOpen={openTab} />
       {SHAPES.map((shape, i) => <Shape key={i} s={shape} />)}
+      {welcomeOpen && <WelcomeWindow onClose={closeWelcome} onMinimize={() => setWelcomeOpen(false)} />}
     </Stage>
   )
 }

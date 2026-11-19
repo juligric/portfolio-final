@@ -15,7 +15,7 @@ const DESKTOP_BUTTONS = [
   { id: 'trash', icon: 'papelera', label: 'Papelera', x: 1495.7242091189887, y: 740.1125354607275, width: 96, height: 90, iconWidth: 64, iconHeight: 56, labelWidth: 76, fontSize: 14, color: '#2A1F33' },
 ]
 
-export default function DesktopIcons() {
+export default function DesktopIcons({ onOpen }) {
   const [selected, setSelected] = useState('contact')
 
   return (
@@ -29,6 +29,7 @@ export default function DesktopIcons() {
             type="button"
             aria-pressed={selected === button.id}
             onClick={() => setSelected(button.id)}
+            onDoubleClick={() => onOpen({ id: button.id, title: button.id === 'photo' ? 'Fotos' : button.label })}
             title={button.label}
           >
             <img className="desktop-shortcut-icon" src={`/icons/${button.icon}.svg`} alt="" width={button.iconWidth} height={button.iconHeight} draggable="false" />

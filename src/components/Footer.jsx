@@ -63,13 +63,12 @@ function getTime() {
 const FOOTER_PARTS = {
   bar: { x: -5.5540771484375, y: 7.5694580078125, width: '100%', height: 42, bg: '#F4ECDD' },
   home: { x: 10.316619873046875, y: -2.79583740234375, width: 116, height: 28, bg: '#F2559A', color: '#FFFFFF', fontSize: 18 },
-  welcome: { x: 9.1318359375, y: -3.0460205078125, width: 110, height: 32, bg: '#eaecdd', color: '#2A1F33', fontSize: 15 },
   face: { x: -9.0277099609375, y: -2.91339111328125, width: 21, height: 15 },
   skate: { x: -12.19970703125, y: -2.2320556640625, width: 20, height: 15 },
   clock: { x: -2.2470703125, y: -3.28460693359375, width: 58, height: 20, color: '#2A1F33', fontSize: 17 },
 }
 
-export default function Footer() {
+export default function Footer({ tabs = [], activeTab, onSelectTab }) {
   const [time, setTime] = useState(getTime)
 
   useEffect(() => {
@@ -88,7 +87,17 @@ export default function Footer() {
           <Avatar />
           <span>Inicio</span>
         </button>
-        <button className="footer-welcome" type="button" style={{ width: FOOTER_PARTS.welcome.width, height: FOOTER_PARTS.welcome.height, background: FOOTER_PARTS.welcome.bg, color: FOOTER_PARTS.welcome.color, fontSize: FOOTER_PARTS.welcome.fontSize, transform: `translate(${FOOTER_PARTS.welcome.x}px, ${FOOTER_PARTS.welcome.y}px)` }}>Bienvenida</button>
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            className={`footer-window-tab${tab.id === activeTab ? ' is-active' : ''}`}
+            type="button"
+            aria-pressed={tab.id === activeTab}
+            onClick={() => onSelectTab?.(tab.id)}
+          >
+            {tab.title}
+          </button>
+        ))}
       </div>
       <div className="footer-tray">
         <span style={{ width: FOOTER_PARTS.face.width, height: FOOTER_PARTS.face.height, transform: `translate(${FOOTER_PARTS.face.x}px, ${FOOTER_PARTS.face.y}px)` }}><PixelFace /></span>
