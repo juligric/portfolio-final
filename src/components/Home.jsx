@@ -11,6 +11,7 @@ import PanelControl from './PanelControl.jsx'
 import Photobooth from './Photobooth.jsx'
 import Hobbies from './Hobbies.jsx'
 import PatinRun from './PatinRun.jsx'
+import Contacto from './Contacto.jsx'
 import Proyecto from './Proyecto.jsx'
 import { PROYECTOS } from '../proyectos.js'
 
@@ -154,6 +155,7 @@ export default function Home() {
       {abiertas.about && <SobreMi {...props('about')} />}
       {abiertas.terminal && <Terminal {...props('terminal')} />}
       {abiertas.fotos && <Fotos {...props('fotos')} />}
+      {abiertas.contact && <Contacto {...props('contact')} />}
       {abiertas.skate && <PatinRun {...props('skate')} />}
       {abiertas.hobbies && <Hobbies {...props('hobbies')} />}
       {abiertas.photo && <Photobooth {...props('photo')} />}

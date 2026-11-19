@@ -85,6 +85,14 @@ export const juego = {
   puntosMariquita: 25,      // puntos por cada mariquita
 }
 
+// Ventana "Contacto" (5 filas con links)
+export const contacto = {
+  ventana: { x: 436, y: 283, ancho: 560, alto: 326 },
+  columnaEtiqueta: 95,                   // ancho de la columna de nombres (Mail, Instagram...)
+  campo: { alto: 34, separacion: 13 },   // alto de cada rectángulo y espacio entre filas
+  texto: { tamano: 17 },
+}
+
 export const estilo = {
   fuenteTitulo: "'Pixelify Sans', monospace",
   fuenteTexto: "'VT323', monospace",
