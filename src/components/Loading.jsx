@@ -1,11 +1,40 @@
 import { useEffect, useState } from 'react'
 import Avatar from './Avatar.jsx'
 
-const COLORS = ['#e5679d', '#f29340', '#fad552', '#9edcd4'] // rosa, naranja, amarillo, menta
-const BLOCKS = 20
-const PARTS = ['cargando creatividad...', 'compilando patinaje...', 'arreglando bugs...']
+const COLORS = ['#F2559A', '#FF8A2A', '#FFD43B', '#86DCD2'] // rosa, naranja, amarillo, menta
+const BLOCKS = 18
+const PARTS = ['cargando creatividad...', 'compilando patines...', 'esquivando bugs...']
+
+// El diseño es de 1440x900. Todo está medido en esas unidades y el
+// "escenario" se escala para entrar en la ventana (ver .stage en index.css).
+const DESIGN_W = 1440
+const DESIGN_H = 900
+
+function useScale() {
+  const calc = () => Math.min(window.innerWidth / DESIGN_W, window.innerHeight / DESIGN_H)
+  const [scale, setScale] = useState(calc)
+  useEffect(() => {
+    const onResize = () => setScale(calc())
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+  return scale
+}
+
+// flor = 5 ovalos (petalos) girados alrededor de un mismo centro
+function Flower({ className }) {
+  return (
+    <div className={`flower ${className}`}>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <span key={i} className="petal" style={{ transform: `rotate(${i * 72}deg)` }} />
+      ))}
+    </div>
+  )
+}
 
 export default function Loading() {
+  const scale = useScale()
+
   // la barra: va sumando un cuadradito de color cada tanto y vuelve a empezar
   const [filled, setFilled] = useState(0)
   useEffect(() => {
@@ -23,36 +52,40 @@ export default function Loading() {
 
   return (
     <main className="loading">
-      <div className="deco flower flower-pink" />
-      <div className="deco flower flower-mint" />
-      <div className="deco circle circle-yellow" />
-      <div className="deco circle circle-orange" />
+      <div className="stage" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
+        <Flower className="flower-pink" />
+        <Flower className="flower-mint" />
+        <div className="circle circle-yellow" />
+        <div className="circle circle-orange" />
 
-      <Avatar />
-      <h1 className="title">
-        Windows <span>26</span>
-      </h1>
-      <p className="subtitle">portfolio de juli gric</p>
+        <div className="avatar-box">
+          <Avatar />
+        </div>
+        <h1 className="title">
+          Windows <span>26</span>
+        </h1>
+        <p className="subtitle">portfolio de juli gric</p>
 
-      <div className="bar">
-        {Array.from({ length: BLOCKS }, (_, i) => (
-          <span
-            key={i}
-            className="block"
-            style={{ background: COLORS[i % COLORS.length], opacity: i < filled ? 1 : 0 }}
-          />
-        ))}
+        <div className="bar">
+          {Array.from({ length: BLOCKS }, (_, i) => (
+            <span
+              key={i}
+              className="block"
+              style={{ background: COLORS[i % COLORS.length], opacity: i < filled ? 1 : 0 }}
+            />
+          ))}
+        </div>
+
+        <p className="status">
+          {PARTS.map((text, i) => (
+            <span key={text} style={{ opacity: i < visible ? 1 : 0 }}>
+              {text}{' '}
+            </span>
+          ))}
+        </p>
+
+        <footer>© 2026 JULI GRIC CORP. TODOS LOS BUGS RESERVADOS.</footer>
       </div>
-
-      <p className="status">
-        {PARTS.map((text, i) => (
-          <span key={text} style={{ opacity: i < visible ? 1 : 0 }}>
-            {text}{' '}
-          </span>
-        ))}
-      </p>
-
-      <footer>© 2026 JULI GRIC CORP. TODOS LOS BUGS RESERVADOS.</footer>
     </main>
   )
 }
