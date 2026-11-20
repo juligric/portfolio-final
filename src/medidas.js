@@ -13,6 +13,13 @@ export const modalFotos = {
 // El cuaderno abierto (se abre al tocar el cuaderno negro)
 export const modalCuaderno = { ancho: 922, alto: 698, y: 86, margen: 20 }
 
+// La pantalla de la pulsera (Mis sábados): la pulsera grande, la nota amarilla y los 3 pasos
+export const modalPulsera = {
+  pulsera: { x: 298, y: 279, ancho: 458 },
+  nota: { x: 800, y: 287, ancho: 442 },
+  botones: { y: 689 },
+}
+
 // El cartel de arriba con el nombre
 export const tarjeta = { x: 498, y: 33, ancho: 540, alto: 167, giro: -1 }
 

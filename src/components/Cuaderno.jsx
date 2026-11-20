@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { escenario, modalCuaderno as m } from '../medidas.js'
 import Corazoncito from './Corazoncito.jsx'
+import { useCierre } from './useCierre.js'
 import './fotos.css' // el fondo oscuro es el mismo que el de las fotos
 import './cuaderno.css'
 
@@ -28,15 +29,9 @@ const leerPegados = () => {
 export default function Cuaderno({ onCerrar, onIrA }) {
   const [pagina, setPagina] = useState(0)
   const [pegados, setPegados] = useState(leerPegados)
-  const [cerrando, setCerrando] = useState(false)
   const x = (escenario.ancho - m.ancho) / 2
 
-  // Antes de irse, el cuaderno se "cierra" (animación) y recién después se avisa
-  const cerrar = (despues = onCerrar) => {
-    if (cerrando) return
-    setCerrando(true)
-    setTimeout(despues, 220)
-  }
+  const { cerrando, cerrar } = useCierre(onCerrar)
 
   const ir = (paso) => setPagina((p) => Math.min(TOTAL - 1, Math.max(0, p + paso)))
 
