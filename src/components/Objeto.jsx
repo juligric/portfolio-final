@@ -1,7 +1,5 @@
-import { avisar } from './nada.js'
-
 // Un objeto del escritorio: es un botón con la imagen del objeto adentro.
-export default function Objeto({ o }) {
+export default function Objeto({ o, onAbrir }) {
   return (
     <button
       type="button"
@@ -9,7 +7,7 @@ export default function Objeto({ o }) {
       style={{ left: o.x, top: o.y, width: o.ancho, height: o.alto }}
       aria-label={o.nombre}
       title={o.nombre}
-      onClick={() => avisar(o)}
+      onClick={() => onAbrir(o.id)}
     >
       <img src={o.imagen} alt="" draggable="false" />
     </button>

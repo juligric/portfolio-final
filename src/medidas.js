@@ -3,6 +3,13 @@
 
 export const escenario = { ancho: 1534, alto: 972 }
 
+// La pantalla de fotos (se abre al tocar las polaroids)
+export const modalFotos = {
+  polaroid: { ancho: 405, alto: 505, y: 219 },   // la foto de arriba del montoncito
+  marco: { izquierda: 22, arriba: 38, abajo: 95 }, // margen blanco alrededor de la foto
+  boton: { y: 786 },                              // altura del botón "siguiente foto"
+}
+
 // El cartel de arriba con el nombre
 export const tarjeta = { x: 498, y: 33, ancho: 540, alto: 167, giro: -1 }
 
