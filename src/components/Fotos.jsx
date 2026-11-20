@@ -5,10 +5,10 @@ import { fotos, estilo } from '../medidas.js'
 // Cada foto: color de relleno (hasta que pongas la foto real), texto y giro.
 // Para usar una foto real agregá  src: '/fotos/patinando.jpg'  (en la carpeta public/fotos)
 const FOTOS = [
-  { color: '#F0C4D4', texto: 'patinando', giro: 4 },
-  { color: '#F9D55B', texto: 'egresada ORT', giro: -3 },
-  { color: '#9BD9D2', texto: 'madrija en Betel', giro: -3 },
-  { color: '#F28F43', texto: 'mis hermanos', giro: 3 },
+  { color: '#F0C4D4', texto: 'patinando', giro: 4, src: '/fotos/patin.jpg' },
+  { color: '#F9D55B', texto: 'egresada ORT', giro: -3, src: '/fotos/ort.jpg' },
+  { color: '#9BD9D2', texto: 'madrija en Betel', giro: -3, src: '/fotos/madrija.jpg' },
+  { color: '#F28F43', texto: 'mis hermanos', giro: 3, src: '/fotos/hermanos.jpg' },
 ]
 
 function Polaroid({ foto }) {

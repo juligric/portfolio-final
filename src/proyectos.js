@@ -3,6 +3,7 @@
 //   imagenes: ['/proyectos/darito-1.png']   -> fotos/capturas (guardalas en public/proyectos/)
 //   video:    '/proyectos/darito.mp4'       -> archivo de video (.mp4)
 //   botones:  { texto: 'GitHub', url: 'https://...' } -> link del botón (vacío = el botón no hace nada)
+//             { texto: 'Ver video', video: true }    -> el botón muestra el video del proyecto
 //
 // icono = nombre del archivo en public/icons (sin .svg)
 // barra = [color izquierda, color derecha] de la barra de título
@@ -21,8 +22,8 @@ export const PROYECTOS = [
       'Plan de marketing: mercado, competencia, FODA y Business Model Canvas.',
       'Contacto validado con Magen David Adom.',
     ],
-    botones: [{ texto: 'Ver video', url: '' }, { texto: 'GitHub', url: '' }],
-    video: '', imagenes: [],
+    botones: [{ texto: 'Ver video', video: true }, { texto: 'GitHub', url: 'https://github.com/juligric/LAIKA_PORTAL' }],
+    video: '/proyectos/laika.mp4', imagenes: ['/proyectos/laika-1.jpg', '/proyectos/laika-2.jpg'],
   },
   {
     id: 'mouse', nombre: 'Mouse con los dedos', titulo: 'Mouse con los dedos', icono: 'hobbies', alto: 645,
@@ -46,8 +47,8 @@ export const PROYECTOS = [
       'Juego en realidad virtual que simula un entrenamiento de tenis.',
       'Programado en Unity.',
     ],
-    botones: [{ texto: 'Ver video', url: '' }, { texto: 'GitHub', url: '' }],
-    video: '', imagenes: [],
+    botones: [{ texto: 'GitHub', url: 'https://github.com/juligric/tenisposta' }],
+    video: '', imagenes: ['/proyectos/tennis-1.jpg', '/proyectos/tennis-2.jpg', '/proyectos/tennis-3.jpg'],
   },
   {
     id: 'planify', nombre: 'Planify', titulo: 'Planify - el plan perfecto', icono: 'titulos', alto: 615,
@@ -58,8 +59,8 @@ export const PROYECTOS = [
       'Web que te genera el plan perfecto para hacer según tus gustos y los de tus amigos.',
       'La programó a los 15 años.',
     ],
-    botones: [{ texto: 'Ver web', url: '' }, { texto: 'GitHub', url: '' }],
-    video: '', imagenes: [],
+    botones: [{ texto: 'GitHub', url: 'https://github.com/juligric/planify' }],
+    video: '', imagenes: ['/proyectos/planify-1.jpg', '/proyectos/planify-2.jpg'],
   },
   {
     id: 'darito', nombre: 'Darito', titulo: 'Darito.exe - hackathon', icono: 'proyectos', alto: 686,
@@ -71,8 +72,8 @@ export const PROYECTOS = [
       'Pensada para que los chicos repasen explicando con sus palabras.',
       'Incluye pitch deck y prototipo funcional.',
     ],
-    botones: [{ texto: 'Ver prototipo', url: '' }],
-    video: '', imagenes: [],
+    botones: [{ texto: 'Ver prototipo', url: 'https://hakaton-gray-zeta.vercel.app/' }],
+    video: '', imagenes: ['/proyectos/darito-1.jpg'],
   },
   {
     id: 'juegos', nombre: 'Juegos de dibujo', titulo: 'Juegos de dibujo - para chicos', icono: 'titulos', alto: 664,
@@ -97,8 +98,8 @@ export const PROYECTOS = [
       '5 filtros: térmico, pixelado, bordes, negativo y blanco y negro.',
       'Photobooth: elegís el filtro, saca 3 fotos y elegís el marco deslizando el dedo.',
     ],
-    botones: [{ texto: 'Ver video', url: '' }, { texto: 'GitHub', url: '' }],
-    video: '', imagenes: [],
+    botones: [{ texto: 'Ver video', video: true }, { texto: 'GitHub', url: '' }],
+    video: '/proyectos/filtros.mp4', imagenes: [],
   },
   {
     id: 'belure', nombre: 'BELURE', titulo: 'BELURE - sitio web', icono: 'carpeta-azul', alto: 613,
@@ -110,8 +111,8 @@ export const PROYECTOS = [
       'Diseñado y programado respetando su identidad de marca.',
       'Online y funcionando.',
     ],
-    botones: [{ texto: 'Visitar sitio', url: '' }],
-    video: '', imagenes: [],
+    botones: [{ texto: 'Visitar sitio', url: 'https://belure.vercel.app/' }],
+    video: '', imagenes: ['/proyectos/belure-1.jpg', '/proyectos/belure-2.jpg'],
   },
   {
     id: 'cicd', nombre: 'CI/CD', titulo: 'CI/CD - GitHub Actions + Vercel', icono: 'terminal', alto: 612,
@@ -122,8 +123,8 @@ export const PROYECTOS = [
       'Integración y despliegue continuo con GitHub Actions y Vercel.',
       'Cada cambio se prueba automáticamente antes de publicarse.',
     ],
-    botones: [{ texto: 'Ver repo', url: '' }],
-    video: '', imagenes: [],
+    botones: [{ texto: 'Ver repo', url: 'https://github.com/juligric/Landing-cuquis' }],
+    video: '', imagenes: ['/proyectos/cuquis-1.jpg', '/proyectos/cuquis-2.jpg'],
   },
   {
     id: 'assembler', nombre: 'Assembler 8086', titulo: 'Assembler 8086 - TPs', icono: 'cv-pdf', alto: 726,
