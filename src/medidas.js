@@ -93,6 +93,13 @@ export const contacto = {
   texto: { tamano: 17 },
 }
 
+// Ventana "Buscabugs" (el juego) y sus carteles de ganaste / perdiste
+export const buscabugs = {
+  ventana: { x: 316, y: 168, ancho: 800, alto: 555 },
+  tablero: 350,                          // tamaño del cuadrado con las celdas
+  cartel: { ancho: 480, alto: 250 },     // carteles de ganaste / perdiste
+}
+
 export const estilo = {
   fuenteTitulo: "'Pixelify Sans', monospace",
   fuenteTexto: "'VT323', monospace",

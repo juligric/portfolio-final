@@ -1,0 +1,23 @@
+/* Celdas del tablero de Buscabugs */
+.bb-celda {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  font-family: 'Pixelify Sans', monospace;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.bb-celda.cerrada {
+  background: #F0E6D2;
+  box-shadow: 2px 2px 0 0 #FFFFFF inset, -2px -2px 0 0 #B7A88F inset;
+}
+.bb-celda.cerrada:hover { background: #F8F0E0; }
+.bb-celda.abierta {
+  background: #FBF6EC;
+  box-shadow: 0 0 0 1px #E3DCCB inset;
+  cursor: default;
+}
+.bb-celda.bug { background: #F0C4D4; }
