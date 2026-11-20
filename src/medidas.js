@@ -20,6 +20,14 @@ export const modalPulsera = {
   botones: { y: 689 },
 }
 
+// La pantalla de los auriculares: los AirPods grandes, la nota lila y el botón "dale play"
+export const modalAuriculares = {
+  imagen: { x: 276, y: 330, ancho: 540 },
+  nota: { x: 833, y: 414, ancho: 428 },
+  boton: { y: 569 },
+  reproductor: { y: 640 },
+}
+
 // El cartel de arriba con el nombre
 export const tarjeta = { x: 498, y: 33, ancho: 540, alto: 167, giro: -1 }
 
@@ -36,7 +44,7 @@ export const objetos = [
   { id: 'pulsera', nombre: 'Pulsera', imagen: '/objetos/pulsera.png', x: 210, y: 747, ancho: 136, alto: 141 },
   { id: 'llavero', nombre: 'Llavero de LAIKA', imagen: '/objetos/llavero.png', x: 644, y: 357, ancho: 184, alto: 216 },
   { id: 'pelota', nombre: 'Pelota de tenis', imagen: '/objetos/pelota.png', x: 800, y: 540, ancho: 56, alto: 57 },
-  { id: 'airpods', nombre: 'AirPods', imagen: '/objetos/airpods.png', x: 375, y: 753, ancho: 158, alto: 123 },
+  { id: 'airpods', nombre: 'AirPods', imagen: '/objetos/airpods.png', x: 375, y: 753, ancho: 157, alto: 125 },
   { id: 'billete', nombre: 'Billete', imagen: '/objetos/billete.png', x: 552, y: 774, ancho: 209, alto: 108 },
   { id: 'stickers', nombre: 'Plancha de stickers', imagen: '/objetos/stickers.png', x: 851, y: 581, ancho: 193, alto: 251 },
   { id: 'sobre', nombre: 'Sobre', imagen: '/objetos/sobre.png', x: 1098, y: 760, ancho: 200, alto: 150 },
