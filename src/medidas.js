@@ -10,6 +10,9 @@ export const modalFotos = {
   boton: { y: 786 },                              // altura del botón "siguiente foto"
 }
 
+// El cuaderno abierto (se abre al tocar el cuaderno negro)
+export const modalCuaderno = { ancho: 922, alto: 698, y: 86, margen: 20 }
+
 // El cartel de arriba con el nombre
 export const tarjeta = { x: 498, y: 33, ancho: 540, alto: 167, giro: -1 }
 
@@ -28,7 +31,7 @@ export const objetos = [
   { id: 'pelota', nombre: 'Pelota de tenis', imagen: '/objetos/pelota.png', x: 800, y: 540, ancho: 56, alto: 57 },
   { id: 'airpods', nombre: 'AirPods', imagen: '/objetos/airpods.png', x: 375, y: 753, ancho: 158, alto: 123 },
   { id: 'billete', nombre: 'Billete', imagen: '/objetos/billete.png', x: 552, y: 774, ancho: 209, alto: 108 },
-  { id: 'stickers', nombre: 'Stickers', imagen: '/objetos/stickers.png', x: 851, y: 581, ancho: 193, alto: 251 },
+  { id: 'stickers', nombre: 'Plancha de stickers', imagen: '/objetos/stickers.png', x: 851, y: 581, ancho: 193, alto: 251 },
   { id: 'sobre', nombre: 'Sobre', imagen: '/objetos/sobre.png', x: 1098, y: 760, ancho: 200, alto: 150 },
   { id: 'papel', nombre: 'Papel', imagen: '/objetos/papel.png', x: 1393, y: 718, ancho: 103, alto: 96 },
 ];

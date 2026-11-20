@@ -1,19 +1,23 @@
 /* ====== El tablero (la base verde cuadriculada) ====== */
-.tablero {
+/* Ocupa toda la pantalla. La cuadrícula se agranda o achica junto con el escenario. */
+.pantalla {
   background-color: #6b9b7f;
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.28) 1.5px, transparent 1.5px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.28) 1.5px, transparent 1.5px),
     linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-size: 150px 150px, 150px 150px, 30px 30px, 30px 30px;
+  background-size:
+    calc(150px * var(--e, 1)) calc(150px * var(--e, 1)), calc(150px * var(--e, 1)) calc(150px * var(--e, 1)),
+    calc(30px * var(--e, 1)) calc(30px * var(--e, 1)), calc(30px * var(--e, 1)) calc(30px * var(--e, 1));
+  background-position: var(--px, 0) var(--py, 0);
   border: 4px solid #aebfd0;
 }
 /* Rayitas de regla en el borde de arriba y de la izquierda */
-.tablero::before,
-.tablero::after { content: ''; position: absolute; pointer-events: none; }
-.tablero::before { left: 0; right: 0; top: 0; height: 12px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 1px, transparent 1px 10px); }
-.tablero::after { top: 0; bottom: 0; left: 0; width: 12px; background: repeating-linear-gradient(180deg, rgba(255,255,255,.55) 0 1px, transparent 1px 10px); }
+.pantalla::before,
+.pantalla::after { content: ''; position: absolute; pointer-events: none; }
+.pantalla::before { left: 0; right: 0; top: 0; height: 12px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 1px, transparent 1px 10px); }
+.pantalla::after { top: 0; bottom: 0; left: 0; width: 12px; background: repeating-linear-gradient(180deg, rgba(255,255,255,.55) 0 1px, transparent 1px 10px); }
 
 /* ====== El cartel con el nombre ====== */
 .tarjeta {

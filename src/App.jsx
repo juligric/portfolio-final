@@ -3,7 +3,7 @@ import { escenario, objetos, decoracion } from './medidas.js'
 import Tarjeta from './components/Tarjeta.jsx'
 import Objeto from './components/Objeto.jsx'
 import Fotos from './components/Fotos.jsx'
-import Referencia from './dev/Referencia.jsx' // DEV: borrar antes del merge
+import Cuaderno from './components/Cuaderno.jsx'
 import './escritorio.css'
 
 // Se achica o agranda el escenario para que entre en la ventana
@@ -21,11 +21,16 @@ function useEscala() {
 export default function App() {
   const escala = useEscala()
   const [abierto, setAbierto] = useState(null) // qué pantalla está abierta (null = el escritorio)
-  const abrir = (id) => (id === 'fotos' ? setAbierto('fotos') : console.log('tocaste:', id)) // las demás pantallas se arman en sus ramas
+  // Cada objeto abre su pantalla. Las que todavía no existen se arman en sus ramas.
+  const PANTALLAS = ['fotos', 'cuaderno']
+  const abrir = (id) => (PANTALLAS.includes(id) ? setAbierto(id) : console.log('tocaste:', id))
   return (
-    <main className="pantalla">
+    <main
+      className="pantalla"
+      style={{ '--e': escala, '--px': `calc(50% - ${(escenario.ancho / 2) * escala}px)`, '--py': `calc(50% - ${(escenario.alto / 2) * escala}px)` }}
+    >
       <div
-        className="escenario tablero"
+        className="escenario"
         style={{ width: escenario.ancho, height: escenario.alto, transform: `translate(-50%, -50%) scale(${escala})` }}
       >
         <Tarjeta />
@@ -34,7 +39,7 @@ export default function App() {
         ))}
         {objetos.map((o) => <Objeto key={o.id} o={o} onAbrir={abrir} />)}
         {abierto === 'fotos' && <Fotos onCerrar={() => setAbierto(null)} />}
-        {import.meta.env.DEV && <Referencia pantalla={abierto === 'fotos' ? 'fotos' : 'escritorio'} />}
+        {abierto === 'cuaderno' && <Cuaderno onCerrar={() => setAbierto(null)} onIrA={(id) => { setAbierto(null); abrir(id) }} />}
       </div>
     </main>
   )

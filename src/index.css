@@ -1,13 +1,13 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  background: #4f7d65;
+  background: #6b9b7f;
   overflow: hidden;
   font-family: 'Caveat', cursive;
   color: #1a1a1a;
 }
 
-.pantalla { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+.pantalla { position: relative; width: 100vw; height: 100vh; overflow: hidden; border: 4px solid #aebfd0; }
 
 /* El escenario mide siempre 1534 x 972 y se achica o agranda para entrar en la ventana */
 .escenario {
@@ -15,4 +15,5 @@ body {
   left: 50%;
   top: 50%;
   transform-origin: center;
+  z-index: 1; /* arriba de la cuadrícula y las rayitas del borde */
 }
