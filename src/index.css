@@ -1,0 +1,18 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #4f7d65;
+  overflow: hidden;
+  font-family: 'Caveat', cursive;
+  color: #1a1a1a;
+}
+
+.pantalla { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+
+/* El escenario mide siempre 1534 x 972 y se achica o agranda para entrar en la ventana */
+.escenario {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center;
+}
