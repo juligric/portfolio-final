@@ -100,6 +100,12 @@ export const buscabugs = {
   cartel: { ancho: 480, alto: 250 },     // carteles de ganaste / perdiste
 }
 
+// Ventana "CV.pdf - Visor" (hoja de muestra y botón de descarga)
+export const cv = {
+  ventana: { x: 451, y: 115, ancho: 530, alto: 661 },
+  pagina: { ancho: 384, alto: 484 },     // la hoja blanca (y el botón de abajo tiene su mismo ancho)
+}
+
 export const estilo = {
   fuenteTitulo: "'Pixelify Sans', monospace",
   fuenteTexto: "'VT323', monospace",
