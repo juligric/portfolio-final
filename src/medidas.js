@@ -34,6 +34,13 @@ export const modalBillete = {
   nota: { x: 412, y: 644, ancho: 709, alto: 65 },
 }
 
+// La pantalla de la naranja: la esfera que se gira, la nota amarilla y la pista
+export const modalNaranja = {
+  esfera: { x: 222, y: 240, diametro: 512 },
+  nota: { x: 781, y: 296, ancho: 488 },
+  pista: { x: 783, y: 620, ancho: 420 },
+}
+
 // El cartel de arriba con el nombre
 export const tarjeta = { x: 498, y: 33, ancho: 540, alto: 167, giro: -1 }
 
