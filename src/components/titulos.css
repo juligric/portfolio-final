@@ -1,0 +1,5 @@
+/* Barra de scroll de la lista de títulos, en el estilo del resto */
+.titulos-lista { scrollbar-width: thin; scrollbar-color: #E0609A #F4ECDD; }
+.titulos-lista::-webkit-scrollbar { width: 14px; }
+.titulos-lista::-webkit-scrollbar-track { background: #F4ECDD; border-left: 2px solid #B7A88F; }
+.titulos-lista::-webkit-scrollbar-thumb { background: #E0609A; border: 2px solid #2A1F33; }

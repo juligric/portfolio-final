@@ -106,6 +106,16 @@ export const cv = {
   pagina: { ancho: 384, alto: 484 },     // la hoja blanca (y el botón de abajo tiene su mismo ancho)
 }
 
+// Ventana "Títulos" (una tarjeta por título)
+export const titulos = {
+  ventana: { x: 391, y: 168, ancho: 650, alto: 556 },
+  columnaIcono: 100,        // ancho de la columna del ícono
+  tarjetaAlto: 100,         // alto mínimo de cada tarjeta
+  separacion: 30,           // espacio entre tarjetas
+  titulo: { tamano: 24 },
+  texto: { tamano: 15 },
+}
+
 export const estilo = {
   fuenteTitulo: "'Pixelify Sans', monospace",
   fuenteTexto: "'VT323', monospace",

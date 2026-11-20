@@ -14,6 +14,7 @@ import PatinRun from './PatinRun.jsx'
 import Contacto from './Contacto.jsx'
 import BuscaBugs from './BuscaBugs.jsx'
 import Cv from './Cv.jsx'
+import Titulos from './Titulos.jsx'
 import Proyecto from './Proyecto.jsx'
 import { PROYECTOS } from '../proyectos.js'
 
@@ -157,6 +158,7 @@ export default function Home() {
       {abiertas.about && <SobreMi {...props('about')} />}
       {abiertas.terminal && <Terminal {...props('terminal')} />}
       {abiertas.fotos && <Fotos {...props('fotos')} />}
+      {abiertas.titles && <Titulos {...props('titles')} />}
       {abiertas.cv && <Cv {...props('cv')} />}
       {abiertas.bugs && <BuscaBugs {...props('bugs')} />}
       {abiertas.contact && <Contacto {...props('contact')} />}
