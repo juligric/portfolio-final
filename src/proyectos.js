@@ -21,8 +21,9 @@ export const PROYECTOS = [
       'Mapas 2D del terreno armados con el LiDAR.',
       'Plan de marketing: mercado, competencia, FODA y Business Model Canvas.',
       'Contacto validado con Magen David Adom.',
+      'La nota llegó a Clarín.',
     ],
-    botones: [{ texto: 'Ver video', video: true }, { texto: 'GitHub', url: 'https://github.com/juligric/LAIKA_PORTAL' }],
+    botones: [{ texto: 'Ver video', video: true }, { texto: 'GitHub', url: 'https://github.com/juligric/LAIKA_PORTAL' }, { texto: 'Nota en Clarín', url: 'https://www.clarin.com/sociedad/chicos-17-anos-crearon-robot-forma-perro-puede-salvar-vidas-incendios-derrumbes_0_sQnX5VxAhc.html' }],
     video: '/proyectos/laika.mp4', imagenes: ['/proyectos/laika-1.jpg', '/proyectos/laika-2.jpg'],
   },
   {
