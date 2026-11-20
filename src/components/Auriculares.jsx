@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { modalAuriculares as m } from '../medidas.js'
 import { MUSICA, BUSQUEDA, aEmbed } from '../musica.js'
 import { useCierre } from './useCierre.js'
-import ReferenciaAuriculares from '../dev/ReferenciaAuriculares.jsx' // DEV: borrar antes del merge
 import './fotos.css' // el fondo oscuro es el mismo que el de las fotos
 import './auriculares.css'
 
@@ -56,7 +55,6 @@ export default function Auriculares({ onCerrar }) {
         />
       )}
 
-      {import.meta.env.DEV && <ReferenciaAuriculares />}
     </div>
   )
 }

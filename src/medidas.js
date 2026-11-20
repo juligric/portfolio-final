@@ -28,6 +28,12 @@ export const modalAuriculares = {
   reproductor: { y: 640 },
 }
 
+// La pantalla del billete: el billete grande (se da vuelta) y la nota de abajo
+export const modalBillete = {
+  billete: { x: 325, y: 262, ancho: 884, alto: 363 },
+  nota: { x: 412, y: 644, ancho: 709, alto: 65 },
+}
+
 // El cartel de arriba con el nombre
 export const tarjeta = { x: 498, y: 33, ancho: 540, alto: 167, giro: -1 }
 
