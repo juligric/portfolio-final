@@ -77,6 +77,15 @@ export const modalMaceta = {
   botones: { y: 640 },
 }
 
+// La pantalla de la cartuchera (mis herramientas): la lata abierta (tapa arriba, bandeja con lápices abajo)
+export const modalCartuchera = {
+  x: 462, ancho: 610,
+  tapa: { y: 110, alto: 350 },
+  bandeja: { y: 470, alto: 384 },
+  nota: { x: 62, y: 50, ancho: 450 }, // la nota, adentro de la tapa
+  lapiz: { alto: 20, x: 44, corrido: 70 }, // cada lápiz · x = dónde arrancan · corrido = cuánto sale el elegido
+}
+
 // El cartel de arriba con el nombre
 export const tarjeta = { x: 498, y: 33, ancho: 540, alto: 167, giro: -1 }
 

@@ -13,6 +13,7 @@ import Stickers from './components/Stickers.jsx'
 import Cookie from './components/Cookie.jsx'
 import Sobre from './components/Sobre.jsx'
 import Maceta from './components/Maceta.jsx'
+import Cartuchera from './components/Cartuchera.jsx'
 import './escritorio.css'
 
 // Se achica o agranda el escenario para que entre en la ventana
@@ -31,7 +32,7 @@ export default function App() {
   const escala = useEscala()
   const [abierto, setAbierto] = useState(null) // qué pantalla está abierta (null = el escritorio)
   // Cada objeto abre su pantalla. Las que todavía no existen se arman en sus ramas.
-  const PANTALLAS = ['fotos', 'cuaderno', 'pulsera', 'airpods', 'billete', 'naranja', 'llavero', 'pelota', 'stickers', 'cookie', 'sobre', 'maceta']
+  const PANTALLAS = ['fotos', 'cuaderno', 'pulsera', 'airpods', 'billete', 'naranja', 'llavero', 'pelota', 'stickers', 'cookie', 'sobre', 'maceta', 'cartuchera']
   const abrir = (id) => (PANTALLAS.includes(id) ? setAbierto(id) : console.log('tocaste:', id))
   return (
     <main
@@ -48,6 +49,7 @@ export default function App() {
         ))}
         {objetos.map((o) => <Objeto key={o.id} o={o} onAbrir={abrir} />)}
         {abierto === 'fotos' && <Fotos onCerrar={() => setAbierto(null)} />}
+        {abierto === 'cartuchera' && <Cartuchera onCerrar={() => setAbierto(null)} />}
         {abierto === 'maceta' && <Maceta onCerrar={() => setAbierto(null)} />}
         {abierto === 'sobre' && <Sobre onCerrar={() => setAbierto(null)} />}
         {abierto === 'cookie' && <Cookie onCerrar={() => setAbierto(null)} />}
