@@ -1,0 +1,8 @@
+/* ====== Pantalla del café (el combustible) ====== */
+.cafe-grande { position: absolute; filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.5)); animation: entrar 0.25s ease-out; user-select: none; -webkit-user-drag: none; }
+.fotos-fondo.cerrando .cafe-grande { opacity: 0; transition: opacity 0.2s; }
+
+/* La nota color café con leche; las letras usan .nota-etiqueta y .nota-texto de la pulsera */
+.nota-cafe { position: absolute; padding: 24px 28px 26px; background: #d4a373; color: #151515; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4); animation: entrar 0.25s ease-out; }
+.nota-cafe .nota-etiqueta { font-family: 'Courier Prime', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+.nota-cafe .nota-texto { margin-top: 6px; font-family: 'Courier Prime', monospace; font-size: 21px; line-height: 1.55; }

@@ -63,6 +63,12 @@ export const modalCookie = {
   pista: { x: 718, y: 618 },
 }
 
+// La pantalla del café (el combustible): el café grande a la izquierda y la nota al lado
+export const modalCafe = {
+  cafe: { x: 257, y: 246, ancho: 480 },
+  nota: { x: 777, y: 400, ancho: 500 },
+}
+
 // La pantalla del sobre (escribime): el sobre abierto abajo y la carta que sale de adentro
 export const modalSobre = {
   sobre: { x: 467, y: 552, ancho: 600, alto: 400 }, // el cuerpo del sobre (la solapa abierta va arriba)
