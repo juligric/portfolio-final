@@ -55,6 +55,14 @@ export const modalStickers = {
   pista: { x: 728, y: 586 },
 }
 
+// La pantalla de la cookie (Cuquis): la cookie grande, la nota y la pista
+export const modalCookie = {
+  cookie: { x: 48, y: 180, ancho: 612 },
+  mordisco: 64,                          // radio de cada mordisco
+  nota: { x: 715, y: 258, ancho: 583 },
+  pista: { x: 718, y: 618 },
+}
+
 // El cartel de arriba con el nombre
 export const tarjeta = { x: 498, y: 33, ancho: 540, alto: 167, giro: -1 }
 
