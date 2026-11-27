@@ -63,6 +63,12 @@ export const modalCookie = {
   pista: { x: 718, y: 618 },
 }
 
+// La pantalla del sobre (escribime): el sobre abierto abajo y la carta que sale de adentro
+export const modalSobre = {
+  sobre: { x: 467, y: 552, ancho: 600, alto: 400 }, // el cuerpo del sobre (la solapa abierta va arriba)
+  carta: { ancho: 486, alto: 560, y: 70 },           // y = dónde queda la carta cuando ya salió
+}
+
 // El cartel de arriba con el nombre
 export const tarjeta = { x: 498, y: 33, ancho: 540, alto: 167, giro: -1 }
 
