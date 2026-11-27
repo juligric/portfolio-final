@@ -41,6 +41,13 @@ export const modalNaranja = {
   pista: { x: 783, y: 620, ancho: 420 },
 }
 
+// La pantalla del llavero (LAIKA): el llavero grande con la pelota y la nota gris
+export const modalLlavero = {
+  llavero: { x: 40, y: 90, ancho: 640, giro: -8 },
+  pelota: { x: 30, y: 560, ancho: 190 },
+  nota: { x: 745, y: 215, ancho: 640 },
+}
+
 // El cartel de arriba con el nombre
 export const tarjeta = { x: 498, y: 33, ancho: 540, alto: 167, giro: -1 }
 
