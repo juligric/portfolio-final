@@ -69,6 +69,14 @@ export const modalSobre = {
   carta: { ancho: 486, alto: 560, y: 70 },           // y = dónde queda la carta cuando ya salió
 }
 
+// La pantalla de la maceta (Rooty): la maceta grande, la nota verde, la pista y los botones
+export const modalMaceta = {
+  maceta: { x: 20, y: 200, diametro: 570 },
+  nota: { x: 690, y: 250, ancho: 640 },
+  pista: { x: 692, y: 585 },
+  botones: { y: 640 },
+}
+
 // El cartel de arriba con el nombre
 export const tarjeta = { x: 498, y: 33, ancho: 540, alto: 167, giro: -1 }
 
