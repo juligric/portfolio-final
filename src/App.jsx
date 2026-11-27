@@ -28,7 +28,7 @@ export default function App() {
   const escala = useEscala()
   const [abierto, setAbierto] = useState(null) // qué pantalla está abierta (null = el escritorio)
   // Cada objeto abre su pantalla. Las que todavía no existen se arman en sus ramas.
-  const PANTALLAS = ['fotos', 'cuaderno', 'pulsera', 'airpods', 'billete', 'naranja', 'llavero', 'stickers']
+  const PANTALLAS = ['fotos', 'cuaderno', 'pulsera', 'airpods', 'billete', 'naranja', 'llavero', 'pelota', 'stickers']
   const abrir = (id) => (PANTALLAS.includes(id) ? setAbierto(id) : console.log('tocaste:', id))
   return (
     <main
@@ -47,6 +47,7 @@ export default function App() {
         {abierto === 'fotos' && <Fotos onCerrar={() => setAbierto(null)} />}
         {abierto === 'stickers' && <Stickers onCerrar={() => setAbierto(null)} />}
         {abierto === 'llavero' && <Llavero onCerrar={() => setAbierto(null)} />}
+        {abierto === 'pelota' && <Llavero tema="tenis" onCerrar={() => setAbierto(null)} />}
         {abierto === 'naranja' && <Naranja onCerrar={() => setAbierto(null)} />}
         {abierto === 'billete' && <Billete onCerrar={() => setAbierto(null)} />}
         {abierto === 'airpods' && <Auriculares onCerrar={() => setAbierto(null)} />}

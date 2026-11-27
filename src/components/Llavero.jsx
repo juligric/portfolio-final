@@ -4,8 +4,30 @@ import { useCierre } from './useCierre.js'
 import './fotos.css' // el fondo oscuro es el mismo que el de las fotos
 import './llavero.css'
 
-// Pantalla del llavero (LAIKA): el llavero grande con la pelota de tenis y una nota gris
-export default function Llavero({ onCerrar }) {
+// Las dos notas: la del llavero (LAIKA) y la de la pelota (Virtual Tenis)
+const NOTAS = {
+  laika: {
+    clase: 'nota-laika',
+    etiqueta: 'LAIKA',
+    textos: [
+      'Desde marzo estoy con mi equipo armando LAIKA, un perro robot que entra primero a un rescate para que nadie tenga que entrar a ciegas.',
+      'A mí me tocó la marca, la app, la caja en 3D y contarlo en redes. Este llavero lo modelamos en 3D.',
+      'Con LAIKA aprendí a trabajar en equipo y a resolver problemas sobre la marcha.',
+    ],
+  },
+  tenis: {
+    clase: 'nota-tenis',
+    etiqueta: 'Virtual Tenis',
+    textos: [
+      'En 4to año me metí en Blender para hacer el mundo de un juego de realidad virtual para entrenar tenis, y le diseñé el logo. Construir un lugar donde alguien se pone unos lentes y entra me voló la cabeza.',
+    ],
+  },
+}
+
+// Pantalla del llavero: el llavero grande con la pelota de tenis y una nota.
+// tema = 'laika' (se abre desde el llavero) o 'tenis' (se abre desde la pelota)
+export default function Llavero({ onCerrar, tema = 'laika' }) {
+  const nota = NOTAS[tema]
   const { cerrando, cerrar } = useCierre(onCerrar)
 
   // Esc cierra
@@ -32,11 +54,9 @@ export default function Llavero({ onCerrar }) {
         style={{ left: m.pelota.x, top: m.pelota.y, width: m.pelota.ancho }}
       />
 
-      <div className="nota-laika" style={{ left: m.nota.x, top: m.nota.y, width: m.nota.ancho }} onClick={(e) => e.stopPropagation()}>
-        <p className="nota-etiqueta">LAIKA</p>
-        <p className="nota-texto">Desde marzo estoy con mi equipo armando LAIKA, un perro robot que entra primero a un rescate para que nadie tenga que entrar a ciegas.</p>
-        <p className="nota-texto">A mí me tocó la marca, la app, la caja en 3D y contarlo en redes. Este llavero lo modelamos en 3D.</p>
-        <p className="nota-texto">Con LAIKA aprendí a trabajar en equipo y a resolver problemas sobre la marcha.</p>
+      <div className={`nota-llavero ${nota.clase}`} style={{ left: m.nota.x, top: m.nota.y, width: m.nota.ancho }} onClick={(e) => e.stopPropagation()}>
+        <p className="nota-etiqueta">{nota.etiqueta}</p>
+        {nota.textos.map((t) => <p key={t} className="nota-texto">{t}</p>)}
       </div>
     </div>
   )
