@@ -48,6 +48,13 @@ export const modalLlavero = {
   nota: { x: 745, y: 215, ancho: 640 },
 }
 
+// La pantalla de los stickers: la plancha (los stickers se ubican adentro, en Stickers.jsx), la nota rosa y la pista
+export const modalStickers = {
+  hoja: { x: 87, y: 66, ancho: 580, alto: 785 },
+  nota: { x: 727, y: 297, ancho: 582 },
+  pista: { x: 728, y: 586 },
+}
+
 // El cartel de arriba con el nombre
 export const tarjeta = { x: 498, y: 33, ancho: 540, alto: 167, giro: -1 }
 
