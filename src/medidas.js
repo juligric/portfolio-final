@@ -69,6 +69,9 @@ export const modalCafe = {
   nota: { x: 777, y: 400, ancho: 500 },
 }
 
+// La pantalla del papel (idea descartada): la hoja arrugada abierta
+export const modalPapel = { x: 367, y: 140, ancho: 800, alto: 690 }
+
 // La pantalla del sobre (escribime): el sobre abierto abajo y la carta que sale de adentro
 export const modalSobre = {
   sobre: { x: 467, y: 552, ancho: 600, alto: 400 }, // el cuerpo del sobre (la solapa abierta va arriba)
