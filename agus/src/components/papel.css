@@ -1,0 +1,25 @@
+/* ====== Pantalla del papel (idea descartada) ====== */
+/* La sombra va en el contenedor, así sigue el borde roto del papel */
+.papel-hoja { position: absolute; padding: 110px 90px; color: #1a1a1a; filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.5)); animation: entrar 0.25s ease-out; }
+.fotos-fondo.cerrando .papel-hoja { opacity: 0; transition: opacity 0.2s; }
+
+/* El papel: blanco grisáceo con manchas suaves de arrugas y el borde roto */
+.papel-hoja::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(0, 0, 0, 0.07), transparent 45%),
+    radial-gradient(ellipse at 75% 20%, rgba(0, 0, 0, 0.05), transparent 40%),
+    radial-gradient(ellipse at 60% 75%, rgba(0, 0, 0, 0.08), transparent 45%),
+    radial-gradient(ellipse at 15% 85%, rgba(0, 0, 0, 0.06), transparent 40%),
+    linear-gradient(115deg, transparent 48%, rgba(0, 0, 0, 0.06) 50%, transparent 52%),
+    linear-gradient(80deg, transparent 63%, rgba(0, 0, 0, 0.05) 65%, transparent 67%),
+    #f2f2f0;
+  clip-path: polygon(0% 2%, 6% 0%, 12% 3%, 20% 1%, 28% 2.5%, 36% 0.5%, 45% 3%, 54% 1%, 63% 2.5%, 72% 0%, 81% 2%, 90% 0.5%, 100% 2%,
+    99% 15%, 100% 30%, 98.5% 45%, 100% 60%, 99% 75%, 100% 90%, 98% 100%,
+    88% 97%, 76% 100%, 64% 97.5%, 52% 100%, 40% 97%, 28% 99.5%, 16% 97%, 5% 100%, 1% 98%,
+    0% 85%, 1.5% 70%, 0% 55%, 1% 40%, 0% 25%, 1.5% 12%);
+}
+
+.papel-etiqueta { font-family: 'Courier Prime', monospace; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #555; }
+.papel-titulo { margin-top: 14px; font-family: 'Caveat', cursive; font-weight: 700; font-size: 58px; line-height: 1.1; transform: rotate(-1.5deg); }
+.papel-texto { margin-top: 10px; font-family: 'Caveat', cursive; font-weight: 500; font-size: 46px; line-height: 1.2; transform: rotate(-1deg); }

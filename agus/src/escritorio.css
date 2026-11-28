@@ -1,0 +1,57 @@
+/* ====== El tablero (la base verde cuadriculada) ====== */
+/* Ocupa toda la pantalla. La cuadrícula se agranda o achica junto con el escenario. */
+.pantalla {
+  background-color: #6b9b7f;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.28) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.28) 1.5px, transparent 1.5px),
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size:
+    calc(150px * var(--e, 1)) calc(150px * var(--e, 1)), calc(150px * var(--e, 1)) calc(150px * var(--e, 1)),
+    calc(30px * var(--e, 1)) calc(30px * var(--e, 1)), calc(30px * var(--e, 1)) calc(30px * var(--e, 1));
+  background-position: var(--px, 0) var(--py, 0);
+  border: 4px solid #aebfd0;
+}
+/* Rayitas de regla en el borde de arriba y de la izquierda */
+.pantalla::before,
+.pantalla::after { content: ''; position: absolute; pointer-events: none; }
+.pantalla::before { left: 0; right: 0; top: 0; height: 12px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 1px, transparent 1px 10px); }
+.pantalla::after { top: 0; bottom: 0; left: 0; width: 12px; background: repeating-linear-gradient(180deg, rgba(255,255,255,.55) 0 1px, transparent 1px 10px); }
+
+/* ====== El cartel con el nombre ====== */
+.tarjeta {
+  position: absolute;
+  z-index: 5;
+  padding-top: 20px;
+  background: #fbf9f2;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+.tarjeta-cinta { position: absolute; left: 50%; top: -12px; width: 116px; height: 30px; margin-left: -58px; background: rgba(232, 211, 106, 0.9); transform: rotate(-1deg); }
+.tarjeta h1 { font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 68px; line-height: 1.1; }
+.tarjeta-sub { margin-top: 6px; font-size: 27px; font-weight: 500; font-style: italic; }
+.tarjeta-contador { margin-top: 2px; font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.4px; color: #a8325a; }
+
+/* ====== Los objetos: todos son botones ====== */
+.objeto {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.3));
+  transition: transform 0.18s ease-out, filter 0.18s ease-out;
+}
+/* Al pasar el mouse: se agranda un poco y su sombra crece (como que sale hacia afuera) */
+.objeto:hover,
+.objeto:focus-visible {
+  z-index: 20;
+  outline: none;
+  transform: scale(1.08);
+  filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.4));
+}
+.objeto img { display: block; width: 100%; height: 100%; }
+
+/* Cosas chiquitas de decoración */
+.decoracion { position: absolute; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25)); }

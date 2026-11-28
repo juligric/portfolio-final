@@ -1,0 +1,66 @@
+/* ====== El cuaderno abierto ====== */
+.cuaderno { position: absolute; animation: entrar 0.25s ease-out; }
+/* Al cerrar: se achica y se hunde un poco, como si se cerrara */
+.cuaderno.cerrando { animation: cerrar-cuaderno 0.22s ease-in forwards; }
+@keyframes cerrar-cuaderno { to { opacity: 0; transform: scale(0.88) translateY(40px); } }
+/* Pilas de papel blanco que asoman abajo y a la derecha */
+.cuaderno-papeles { position: absolute; inset: 10px -22px -26px 10px; border-radius: 26px; background: #fff; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4); }
+/* Tapa negra */
+.cuaderno-tapa { position: absolute; inset: 0; border-radius: 24px; background: #151515; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5); }
+.cuaderno-hojas { position: absolute; display: grid; grid-template-columns: 1fr 1fr; animation: pasar 0.22s ease-out; }
+@keyframes pasar { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+
+.hoja { position: relative; padding: 38px 44px; overflow: hidden; color: #1a1a1a; }
+.hoja-izq { border-radius: 14px 0 0 14px; background: linear-gradient(90deg, #f5f2ea 0%, #ece8de 80%, #cfc9bb 100%); }
+.hoja-der { border-radius: 0 14px 14px 0; background: linear-gradient(90deg, #cfc9bb 0%, #e8e4da 6%, #f2efe7 100%); }
+
+.etiqueta { font-family: 'Courier Prime', monospace; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #8a8173; }
+.hoja h2 { margin: 4px 0 8px; font-family: 'Caveat', cursive; font-weight: 700; font-size: 58px; line-height: 0.95; }
+.texto { margin-bottom: 10px; font-family: 'Caveat', cursive; font-weight: 500; font-size: 30px; line-height: 1.2; }
+.texto.lista { margin-bottom: 4px; }
+
+/* Página 1: polaroid y sticker */
+.cuaderno-polaroid { position: absolute; left: 56px; top: 52px; width: 340px; height: 400px; padding: 0; background: #f3f3f3; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); transform: rotate(3deg); }
+.cuaderno-polaroid-foto { position: absolute; left: 22px; right: 22px; top: 22px; bottom: 90px; display: flex; align-items: center; justify-content: center; border: 12px solid #fff; background: #ede8dc; font-family: Arial, sans-serif; font-size: 16px; color: #6a5f55; }
+.sticker-agus { position: absolute; right: -28px; bottom: 40px; display: flex; align-items: center; justify-content: center; width: 52px; height: 110px; border-radius: 50%; background: repeating-linear-gradient(90deg, #f1b6cb 0 4px, #f6c7d8 4px 8px); font-family: 'Kaushan Script', cursive; font-size: 22px; color: #fff4d6; transform: rotate(-12deg); writing-mode: vertical-rl; }
+.pasa-pagina { position: absolute; left: 60px; bottom: 36px; padding: 0; border: 0; background: none; font-family: 'Caveat', cursive; font-weight: 700; font-size: 34px; cursor: pointer; }
+.pasa-pagina:hover { text-decoration: underline; }
+
+/* Página 2: mapa */
+.mapa { list-style: none; }
+.mapa button { padding: 0; border: 0; background: none; font-family: 'Caveat', cursive; font-weight: 500; font-size: 29px; line-height: 1.38; text-align: left; color: #1a1a1a; cursor: pointer; }
+.mapa button:hover { color: #b22d5a; text-decoration: underline; }
+.hoja-der .texto { margin-top: 0; }
+.hoja-der:has(.texto) { padding-top: 70px; }
+
+/* Página 3: notas de papel */
+.nota { position: absolute; left: 30px; right: -8px; padding: 16px 22px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18); }
+.nota small { display: block; font-family: 'Courier Prime', monospace; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #5a5a5a; }
+.nota strong { display: block; margin: 2px 0; font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 27px; line-height: 1.15; }
+.nota-azul { top: 56px; background: #e8f0fb; transform: rotate(-1.5deg); }
+.nota-rosa { top: 190px; background: #f8e4ea; transform: rotate(1deg); }
+
+/* Página 4: corazoncitos pegados y hoja para dibujar */
+.pegados { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
+.pegados figure { width: 62px; text-align: center; }
+.pegados img { display: block; width: 62px; height: 62px; }
+.pegados figcaption { font-family: 'Caveat', cursive; font-weight: 700; font-size: 17px; line-height: 1; }
+
+.corazoncito { position: absolute; left: 56px; top: 40px; width: 295px; }
+.corazoncito-hoja { position: relative; width: 295px; height: 295px; border-radius: 8px; background: #f6f5f2; }
+.corazoncito-hoja canvas, .corazoncito-guia { position: absolute; inset: 0; width: 100%; height: 100%; }
+.corazoncito-hoja canvas { cursor: crosshair; touch-action: none; }
+.corazoncito-guia { fill: none; stroke: #d6a1b7; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0.1 11; pointer-events: none; }
+.corazoncito-nombre { display: block; width: 100%; margin-top: 14px; padding: 4px 6px; border: 0; border-bottom: 2px solid #1a1a1a; background: none; font-family: 'Caveat', cursive; font-weight: 700; font-size: 28px; outline: none; }
+.corazoncito-nombre::placeholder { color: #8a8173; }
+.corazoncito-botones { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+.corazoncito-botones button { padding: 9px 18px; border-radius: 999px; font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; }
+.boton-borrar { border: 2px solid #1a1a1a; background: #fff; color: #111; }
+.boton-pegar { border: 2px solid #b22d5a; background: #b22d5a; color: #fff; }
+.boton-pegar:disabled { opacity: 0.5; cursor: default; }
+
+/* Botones de abajo: anterior / página / siguiente */
+.cuaderno-nav { position: absolute; left: 50%; bottom: 40px; display: flex; align-items: center; gap: 22px; transform: translateX(-50%); font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 15px; color: #f1ede4; }
+.boton-nav { padding: 14px 24px; border: 0; border-radius: 999px; background: #e9e5db; color: #111; font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 17px; cursor: pointer; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35); }
+.boton-nav:hover:not(:disabled) { background: #fbf9f2; }
+.boton-nav:disabled { opacity: 0.45; cursor: default; }

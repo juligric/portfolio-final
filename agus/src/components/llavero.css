@@ -1,0 +1,16 @@
+/* ====== Pantalla del llavero (LAIKA y Virtual Tenis) ====== */
+.llavero-grande { position: absolute; filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.5)); animation: entrar 0.25s ease-out; }
+.fotos-fondo.cerrando .llavero-grande { opacity: 0; transition: opacity 0.2s; }
+
+/* La nota (lo común a las dos) */
+.nota-llavero { position: absolute; padding: 34px 38px; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45); animation: entrar 0.25s ease-out; }
+.nota-llavero .nota-etiqueta { font-family: 'Courier Prime', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+.nota-llavero .nota-texto { margin-top: 6px; font-family: 'Courier Prime', monospace; font-size: 21px; line-height: 1.6; }
+.nota-llavero .nota-texto + .nota-texto { margin-top: 26px; }
+
+/* LAIKA: gris oscura con letra blanca en negrita */
+.nota-laika { background: #2f2f30; color: #f4f1ea; }
+.nota-laika .nota-etiqueta, .nota-laika .nota-texto { font-weight: 700; }
+
+/* Virtual Tenis: verde lima con letra negra */
+.nota-tenis { background: #d9ef3b; color: #151515; }

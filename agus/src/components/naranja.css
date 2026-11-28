@@ -1,0 +1,22 @@
+/* ====== Pantalla de la naranja ====== */
+.naranja-esfera {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fbd397 0%, #f6aa57 22%, #f19340 52%, #d97a2a 80%, #c06a22 100%);
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+  touch-action: none;
+  animation: entrar 0.25s ease-out;
+}
+.naranja-esfera:active { cursor: grabbing; }
+.fotos-fondo.cerrando .naranja-esfera { opacity: 0; transition: opacity 0.2s; }
+
+/* Los stickers giran alrededor del centro de la naranja */
+.naranja-giro { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.naranja-sticker { position: absolute; backface-visibility: hidden; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25)); }
+
+.nota-curiosa { position: absolute; padding: 26px 30px 24px; background: #fad64b; color: #151515; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4); animation: entrar 0.25s ease-out; }
+.nota-curiosa .nota-etiqueta { font-family: 'Courier Prime', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+.nota-curiosa-texto { margin-top: 6px; font-family: 'Courier Prime', monospace; font-size: 21px; line-height: 1.57; }
+
+.naranja-pista { position: absolute; font-family: 'Kaushan Script', cursive; font-size: 25px; line-height: 1.5; color: #fff; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }

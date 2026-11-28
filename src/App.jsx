@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Loading from './components/Loading.jsx'
 import Home from './components/Home.jsx'
+import Elegir from './components/Elegir.jsx'
 
 // REFERENCIA: imagen del diseño encima con poca opacidad. Para sacarla,
 // borrá el <img> de abajo (y public/referencia.png cuando ya no la uses).
@@ -9,10 +10,11 @@ export default function App() {
   const mostrarRef = !window.location.search.includes('ref=0')
   const saltar = window.location.search.includes('pantalla=2')
   const [cargando, setCargando] = useState(!saltar)
+  const [eligio, setEligio] = useState(saltar) // primero se elige portfolio (el de Agus está en /agus/)
 
   return (
     <>
-      {cargando ? <Loading onDone={() => setCargando(false)} /> : <Home />}
+      {!eligio ? <Elegir onJuli={() => setEligio(true)} /> : cargando ? <Loading onDone={() => setCargando(false)} /> : <Home />}
       {mostrarRef && (
         <img
           src="/referencia.png"

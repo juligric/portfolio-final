@@ -1,0 +1,72 @@
+/* ====== Pantalla para elegir portfolio ====== */
+.elegir { position: relative; display: flex; width: 100vw; height: 100vh; overflow: hidden; }
+
+/* Las dos mitades: la que tiene el mouse encima se agranda */
+.elegir-lado {
+  position: relative; flex: 1; display: grid; place-items: center;
+  border: 0; padding: 0; cursor: pointer; color: inherit; text-decoration: none; font: inherit;
+  transition: flex 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.elegir-lado:hover, .elegir-lado:focus-visible { flex: 1.35; outline: none; }
+.elegir-lado > div { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* La pregunta, arriba al medio, cruzando las dos mitades */
+.elegir-pregunta {
+  position: absolute; z-index: 3; top: 7vh; left: 50%; transform: translateX(-50%);
+  padding: 14px 30px; background: #2A1F33; color: #FBF6EC; white-space: nowrap;
+  font-weight: 400; font-size: clamp(22px, 3.4vw, 46px); box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.elegir-pixel { font-family: 'Pixelify Sans', monospace; font-weight: 700; }
+.elegir-mano { font-family: 'Kaushan Script', cursive; color: #f0d4a6; }
+
+/* ---------- Lado Juli: ventana retro sobre crema ---------- */
+.elegir-juli {
+  background-color: #FBF6EC;
+  background-image: radial-gradient(rgba(42, 31, 51, 0.18) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+.juli-ventana { width: min(380px, 80%); background: #FBF6EC; border: 3px solid #2A1F33; box-shadow: 8px 8px 0 #2A1F33; text-align: left; }
+.elegir-juli:hover .juli-ventana { transform: translate(-4px, -4px) rotate(-1.5deg); }
+.juli-barra {
+  display: flex; justify-content: space-between; align-items: center; padding: 8px 12px;
+  background: #2A1F33; color: #FBF6EC; font-family: 'VT323', monospace; font-size: 22px;
+}
+.juli-botones { display: flex; gap: 6px; }
+.juli-botones i { width: 14px; height: 14px; border: 2px solid #FBF6EC; }
+.juli-cuerpo { padding: 28px 28px 24px; }
+.juli-nombre { font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: clamp(40px, 5vw, 68px); line-height: 0.95; color: #2A1F33; }
+.juli-entrar {
+  display: inline-block; margin-top: 22px; padding: 6px 14px; border: 2px solid #2A1F33;
+  font-family: 'Silkscreen', monospace; font-size: 16px; color: #2A1F33;
+}
+.elegir-juli:hover .juli-entrar { background: #2A1F33; color: #FBF6EC; animation: titilar 0.9s steps(2) infinite; }
+@keyframes titilar { 50% { opacity: 0.6; } }
+
+/* ---------- Lado Agus: el tablero verde cuadriculado con un cartel de papel ---------- */
+.elegir-agus {
+  background-color: #6b9b7f;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.28) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.28) 1.5px, transparent 1.5px),
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+.agus-tarjeta {
+  position: relative; width: min(400px, 80%); padding: 40px 24px 30px; background: #fbf9f2;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); text-align: center; color: #1a1a1a; transform: rotate(2deg);
+}
+.elegir-agus:hover .agus-tarjeta { transform: rotate(-1deg) scale(1.04); }
+.agus-cinta {
+  position: absolute; top: -14px; left: 50%; width: 110px; height: 30px; transform: translateX(-50%) rotate(-3deg);
+  background: rgba(240, 212, 166, 0.85);
+}
+.agus-nombre { font-family: 'Kaushan Script', cursive; font-size: clamp(34px, 3.6vw, 50px); line-height: 1.1; }
+.agus-sub { margin-top: 10px; font-family: 'Caveat', cursive; font-size: 26px; color: #555; }
+
+/* En el celular las mitades van una arriba de la otra */
+@media (max-width: 700px) {
+  .elegir { flex-direction: column; }
+  .elegir-pregunta { top: 50%; transform: translate(-50%, -50%); white-space: normal; text-align: center; width: 86%; }
+}
